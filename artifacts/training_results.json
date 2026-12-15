@@ -1,0 +1,684 @@
+{
+  "dataset_source": "/home/rian/rice-yield-predictor/data/processed/rice_yield_2018_2023_seasonal.csv",
+  "dataset_rows_modeling": 204,
+  "selected_model": "GradientBoosting",
+  "interval_method": "gb_quantile_models",
+  "selected_model_avg_r2": {
+    "RandomForest": 0.2949,
+    "GradientBoosting": 0.3408
+  },
+  "selected_model_full_params": {
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "min_samples_leaf": 1,
+    "n_estimators": 50
+  },
+  "quantile_artifacts": [
+    "/home/rian/rice-yield-predictor/artifacts/gb_quantile_05.joblib",
+    "/home/rian/rice-yield-predictor/artifacts/gb_quantile_95.joblib"
+  ],
+  "feature_bounds": {
+    "Wet_Season_Rainfall": {
+      "min": 569.9,
+      "max": 3035.37
+    },
+    "Dry_Season_Rainfall": {
+      "min": 25.62,
+      "max": 2746.58
+    },
+    "Dry_Months_Count": {
+      "min": 0.0,
+      "max": 8.0
+    },
+    "Avg_Temperature": {
+      "min": 21.36,
+      "max": 28.48
+    },
+    "Max_Dry_Temp": {
+      "min": 26.39,
+      "max": 39.12
+    },
+    "Avg_Humidity": {
+      "min": 71.03,
+      "max": 91.98
+    }
+  },
+  "random_split": {
+    "per_split": [
+      {
+        "split": "random_stratified",
+        "metadata": {
+          "seed": 42,
+          "n_train": 170,
+          "n_test": 34
+        },
+        "models": {
+          "LinearRegression": {
+            "r2": 0.9152,
+            "rmse": 0.2574,
+            "mae": 0.1952,
+            "best_params": {}
+          },
+          "RandomForest": {
+            "r2": 0.6975,
+            "rmse": 0.4861,
+            "mae": 0.385,
+            "best_params": {
+              "max_depth": null,
+              "min_samples_leaf": 1,
+              "n_estimators": 200
+            }
+          },
+          "GradientBoosting": {
+            "r2": 0.7685,
+            "rmse": 0.4252,
+            "mae": 0.3371,
+            "best_params": {
+              "learning_rate": 0.1,
+              "max_depth": 3,
+              "min_samples_leaf": 3,
+              "n_estimators": 200
+            }
+          }
+        }
+      }
+    ],
+    "summary": {
+      "LinearRegression": {
+        "r2_mean": 0.9152,
+        "r2_std": 0.0,
+        "rmse_mean": 0.2574,
+        "rmse_std": 0.0,
+        "mae_mean": 0.1952,
+        "mae_std": 0.0
+      },
+      "RandomForest": {
+        "r2_mean": 0.6975,
+        "r2_std": 0.0,
+        "rmse_mean": 0.4861,
+        "rmse_std": 0.0,
+        "mae_mean": 0.385,
+        "mae_std": 0.0
+      },
+      "GradientBoosting": {
+        "r2_mean": 0.7685,
+        "r2_std": 0.0,
+        "rmse_mean": 0.4252,
+        "rmse_std": 0.0,
+        "mae_mean": 0.3371,
+        "mae_std": 0.0
+      }
+    }
+  },
+  "temporal_expanding_2018_2023": {
+    "per_split": [
+      {
+        "split": "2018-2019 -> 2020",
+        "metadata": {
+          "train_years": [
+            2018,
+            2019
+          ],
+          "test_year": 2020,
+          "n_train": 68,
+          "n_test": 34
+        },
+        "models": {
+          "LinearRegression": {
+            "r2": 0.6398,
+            "rmse": 0.5154,
+            "mae": 0.377,
+            "best_params": {}
+          },
+          "RandomForest": {
+            "r2": 0.131,
+            "rmse": 0.8006,
+            "mae": 0.6426,
+            "best_params": {
+              "max_depth": null,
+              "min_samples_leaf": 4,
+              "n_estimators": 100
+            }
+          },
+          "GradientBoosting": {
+            "r2": 0.3373,
+            "rmse": 0.6991,
+            "mae": 0.5811,
+            "best_params": {
+              "learning_rate": 0.05,
+              "max_depth": 2,
+              "min_samples_leaf": 1,
+              "n_estimators": 50
+            }
+          }
+        }
+      },
+      {
+        "split": "2018-2020 -> 2021",
+        "metadata": {
+          "train_years": [
+            2018,
+            2019,
+            2020
+          ],
+          "test_year": 2021,
+          "n_train": 102,
+          "n_test": 34
+        },
+        "models": {
+          "LinearRegression": {
+            "r2": 0.8815,
+            "rmse": 0.2771,
+            "mae": 0.208,
+            "best_params": {}
+          },
+          "RandomForest": {
+            "r2": 0.3399,
+            "rmse": 0.6541,
+            "mae": 0.5244,
+            "best_params": {
+              "max_depth": null,
+              "min_samples_leaf": 4,
+              "n_estimators": 100
+            }
+          },
+          "GradientBoosting": {
+            "r2": 0.3621,
+            "rmse": 0.643,
+            "mae": 0.5519,
+            "best_params": {
+              "learning_rate": 0.05,
+              "max_depth": 2,
+              "min_samples_leaf": 3,
+              "n_estimators": 50
+            }
+          }
+        }
+      },
+      {
+        "split": "2018-2021 -> 2022",
+        "metadata": {
+          "train_years": [
+            2018,
+            2019,
+            2020,
+            2021
+          ],
+          "test_year": 2022,
+          "n_train": 136,
+          "n_test": 34
+        },
+        "models": {
+          "LinearRegression": {
+            "r2": 0.8543,
+            "rmse": 0.3138,
+            "mae": 0.2274,
+            "best_params": {}
+          },
+          "RandomForest": {
+            "r2": 0.2942,
+            "rmse": 0.6906,
+            "mae": 0.5789,
+            "best_params": {
+              "max_depth": null,
+              "min_samples_leaf": 4,
+              "n_estimators": 100
+            }
+          },
+          "GradientBoosting": {
+            "r2": 0.3211,
+            "rmse": 0.6774,
+            "mae": 0.5838,
+            "best_params": {
+              "learning_rate": 0.05,
+              "max_depth": 2,
+              "min_samples_leaf": 1,
+              "n_estimators": 50
+            }
+          }
+        }
+      },
+      {
+        "split": "2018-2022 -> 2023",
+        "metadata": {
+          "train_years": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022
+          ],
+          "test_year": 2023,
+          "n_train": 170,
+          "n_test": 34
+        },
+        "models": {
+          "LinearRegression": {
+            "r2": 0.8149,
+            "rmse": 0.341,
+            "mae": 0.2655,
+            "best_params": {}
+          },
+          "RandomForest": {
+            "r2": 0.6774,
+            "rmse": 0.4502,
+            "mae": 0.3871,
+            "best_params": {
+              "max_depth": 5,
+              "min_samples_leaf": 4,
+              "n_estimators": 100
+            }
+          },
+          "GradientBoosting": {
+            "r2": 0.6822,
+            "rmse": 0.4468,
+            "mae": 0.3923,
+            "best_params": {
+              "learning_rate": 0.05,
+              "max_depth": 3,
+              "min_samples_leaf": 1,
+              "n_estimators": 50
+            }
+          }
+        }
+      }
+    ],
+    "summary": {
+      "LinearRegression": {
+        "r2_mean": 0.7976,
+        "r2_std": 0.1087,
+        "rmse_mean": 0.3618,
+        "rmse_std": 0.1057,
+        "mae_mean": 0.2695,
+        "mae_std": 0.0756
+      },
+      "RandomForest": {
+        "r2_mean": 0.3606,
+        "r2_std": 0.2294,
+        "rmse_mean": 0.6489,
+        "rmse_std": 0.1464,
+        "mae_mean": 0.5333,
+        "mae_std": 0.1087
+      },
+      "GradientBoosting": {
+        "r2_mean": 0.4257,
+        "r2_std": 0.1718,
+        "rmse_mean": 0.6166,
+        "rmse_std": 0.1155,
+        "mae_mean": 0.5273,
+        "mae_std": 0.0911
+      }
+    }
+  },
+  "spatial_province_ohe": {
+    "per_split": [
+      {
+        "split": "spatial_seed_42",
+        "metadata": {
+          "seed": 42,
+          "n_train_provinces": 27,
+          "n_test_provinces": 7,
+          "held_out_provinces": [
+            "Bengkulu",
+            "Jawa Barat",
+            "Kalimantan Utara",
+            "Kepulauan Riau",
+            "Maluku Utara",
+            "Papua Barat",
+            "Sulawesi Selatan"
+          ],
+          "n_train": 162,
+          "n_test": 42
+        },
+        "models": {
+          "LinearRegression": {
+            "r2": -0.1017,
+            "rmse": 0.9723,
+            "mae": 0.7913,
+            "best_params": {}
+          },
+          "RandomForest": {
+            "r2": -0.303,
+            "rmse": 1.0574,
+            "mae": 0.8884,
+            "best_params": {
+              "max_depth": 10,
+              "min_samples_leaf": 2,
+              "n_estimators": 200
+            }
+          },
+          "GradientBoosting": {
+            "r2": -0.1653,
+            "rmse": 1.0,
+            "mae": 0.8421,
+            "best_params": {
+              "learning_rate": 0.05,
+              "max_depth": 5,
+              "min_samples_leaf": 1,
+              "n_estimators": 50
+            }
+          }
+        }
+      },
+      {
+        "split": "spatial_seed_123",
+        "metadata": {
+          "seed": 123,
+          "n_train_provinces": 27,
+          "n_test_provinces": 7,
+          "held_out_provinces": [
+            "Jawa Timur",
+            "Kalimantan Selatan",
+            "Kepulauan Bangka Belitung",
+            "Maluku",
+            "Papua Barat",
+            "Sulawesi Barat",
+            "Sumatera Utara"
+          ],
+          "n_train": 162,
+          "n_test": 42
+        },
+        "models": {
+          "LinearRegression": {
+            "r2": -0.2618,
+            "rmse": 0.9339,
+            "mae": 0.7728,
+            "best_params": {}
+          },
+          "RandomForest": {
+            "r2": -0.2172,
+            "rmse": 0.9173,
+            "mae": 0.7701,
+            "best_params": {
+              "max_depth": 10,
+              "min_samples_leaf": 4,
+              "n_estimators": 200
+            }
+          },
+          "GradientBoosting": {
+            "r2": -0.2088,
+            "rmse": 0.9141,
+            "mae": 0.7383,
+            "best_params": {
+              "learning_rate": 0.05,
+              "max_depth": 2,
+              "min_samples_leaf": 3,
+              "n_estimators": 200
+            }
+          }
+        }
+      },
+      {
+        "split": "spatial_seed_456",
+        "metadata": {
+          "seed": 456,
+          "n_train_provinces": 27,
+          "n_test_provinces": 7,
+          "held_out_provinces": [
+            "Gorontalo",
+            "Jambi",
+            "Jawa Timur",
+            "Kalimantan Utara",
+            "Kepulauan Riau",
+            "Nusa Tenggara Timur",
+            "Papua"
+          ],
+          "n_train": 162,
+          "n_test": 42
+        },
+        "models": {
+          "LinearRegression": {
+            "r2": 0.2832,
+            "rmse": 0.7174,
+            "mae": 0.598,
+            "best_params": {}
+          },
+          "RandomForest": {
+            "r2": 0.0,
+            "rmse": 0.8473,
+            "mae": 0.7577,
+            "best_params": {
+              "max_depth": null,
+              "min_samples_leaf": 4,
+              "n_estimators": 200
+            }
+          },
+          "GradientBoosting": {
+            "r2": -0.1417,
+            "rmse": 0.9054,
+            "mae": 0.7773,
+            "best_params": {
+              "learning_rate": 0.1,
+              "max_depth": 2,
+              "min_samples_leaf": 1,
+              "n_estimators": 50
+            }
+          }
+        }
+      }
+    ],
+    "summary": {
+      "LinearRegression": {
+        "r2_mean": -0.0268,
+        "r2_std": 0.2801,
+        "rmse_mean": 0.8745,
+        "rmse_std": 0.1374,
+        "mae_mean": 0.7207,
+        "mae_std": 0.1067
+      },
+      "RandomForest": {
+        "r2_mean": -0.1734,
+        "r2_std": 0.1562,
+        "rmse_mean": 0.9407,
+        "rmse_std": 0.107,
+        "mae_mean": 0.8054,
+        "mae_std": 0.0721
+      },
+      "GradientBoosting": {
+        "r2_mean": -0.1719,
+        "r2_std": 0.034,
+        "rmse_mean": 0.9398,
+        "rmse_std": 0.0523,
+        "mae_mean": 0.7859,
+        "mae_std": 0.0524
+      }
+    }
+  },
+  "spatial_island_region_ablation": {
+    "per_split": [
+      {
+        "split": "spatial_seed_42",
+        "metadata": {
+          "seed": 42,
+          "n_train_provinces": 27,
+          "n_test_provinces": 7,
+          "held_out_provinces": [
+            "Bengkulu",
+            "Jawa Barat",
+            "Kalimantan Utara",
+            "Kepulauan Riau",
+            "Maluku Utara",
+            "Papua Barat",
+            "Sulawesi Selatan"
+          ],
+          "n_train": 162,
+          "n_test": 42
+        },
+        "models": {
+          "LinearRegression": {
+            "r2": 0.0889,
+            "rmse": 0.8842,
+            "mae": 0.6856,
+            "best_params": {}
+          },
+          "RandomForest": {
+            "r2": 0.1977,
+            "rmse": 0.8297,
+            "mae": 0.6836,
+            "best_params": {
+              "max_depth": 5,
+              "min_samples_leaf": 1,
+              "n_estimators": 200
+            }
+          },
+          "GradientBoosting": {
+            "r2": 0.1843,
+            "rmse": 0.8366,
+            "mae": 0.663,
+            "best_params": {
+              "learning_rate": 0.05,
+              "max_depth": 2,
+              "min_samples_leaf": 1,
+              "n_estimators": 50
+            }
+          }
+        }
+      },
+      {
+        "split": "spatial_seed_123",
+        "metadata": {
+          "seed": 123,
+          "n_train_provinces": 27,
+          "n_test_provinces": 7,
+          "held_out_provinces": [
+            "Jawa Timur",
+            "Kalimantan Selatan",
+            "Kepulauan Bangka Belitung",
+            "Maluku",
+            "Papua Barat",
+            "Sulawesi Barat",
+            "Sumatera Utara"
+          ],
+          "n_train": 162,
+          "n_test": 42
+        },
+        "models": {
+          "LinearRegression": {
+            "r2": -0.1631,
+            "rmse": 0.8967,
+            "mae": 0.6861,
+            "best_params": {}
+          },
+          "RandomForest": {
+            "r2": -0.1837,
+            "rmse": 0.9045,
+            "mae": 0.7451,
+            "best_params": {
+              "max_depth": 5,
+              "min_samples_leaf": 1,
+              "n_estimators": 200
+            }
+          },
+          "GradientBoosting": {
+            "r2": -0.1204,
+            "rmse": 0.88,
+            "mae": 0.7601,
+            "best_params": {
+              "learning_rate": 0.05,
+              "max_depth": 2,
+              "min_samples_leaf": 1,
+              "n_estimators": 50
+            }
+          }
+        }
+      },
+      {
+        "split": "spatial_seed_456",
+        "metadata": {
+          "seed": 456,
+          "n_train_provinces": 27,
+          "n_test_provinces": 7,
+          "held_out_provinces": [
+            "Gorontalo",
+            "Jambi",
+            "Jawa Timur",
+            "Kalimantan Utara",
+            "Kepulauan Riau",
+            "Nusa Tenggara Timur",
+            "Papua"
+          ],
+          "n_train": 162,
+          "n_test": 42
+        },
+        "models": {
+          "LinearRegression": {
+            "r2": 0.0057,
+            "rmse": 0.8449,
+            "mae": 0.611,
+            "best_params": {}
+          },
+          "RandomForest": {
+            "r2": 0.3624,
+            "rmse": 0.6765,
+            "mae": 0.5034,
+            "best_params": {
+              "max_depth": null,
+              "min_samples_leaf": 4,
+              "n_estimators": 200
+            }
+          },
+          "GradientBoosting": {
+            "r2": 0.3525,
+            "rmse": 0.6818,
+            "mae": 0.4954,
+            "best_params": {
+              "learning_rate": 0.05,
+              "max_depth": 2,
+              "min_samples_leaf": 3,
+              "n_estimators": 50
+            }
+          }
+        }
+      }
+    ],
+    "summary": {
+      "LinearRegression": {
+        "r2_mean": -0.0228,
+        "r2_std": 0.1284,
+        "rmse_mean": 0.8753,
+        "rmse_std": 0.027,
+        "mae_mean": 0.6609,
+        "mae_std": 0.0432
+      },
+      "RandomForest": {
+        "r2_mean": 0.1255,
+        "r2_std": 0.2801,
+        "rmse_mean": 0.8036,
+        "rmse_std": 0.1162,
+        "mae_mean": 0.644,
+        "mae_std": 0.1256
+      },
+      "GradientBoosting": {
+        "r2_mean": 0.1388,
+        "r2_std": 0.2397,
+        "rmse_mean": 0.7995,
+        "rmse_std": 0.1042,
+        "mae_mean": 0.6395,
+        "mae_std": 0.1339
+      }
+    }
+  },
+  "proposal_table3_criteria": {
+    "random_split_r2_ge_0_75": {
+      "threshold": 0.75,
+      "observed": 0.7685,
+      "passed": true
+    },
+    "temporal_expanding_r2_ge_0_60": {
+      "threshold": 0.6,
+      "observed": 0.4257,
+      "passed": false
+    },
+    "spatial_split_r2_ge_0_60": {
+      "threshold": 0.6,
+      "observed": -0.1719,
+      "passed": false
+    },
+    "tree_gain_over_lr_ge_0_10_both_blocked": {
+      "threshold": 0.1,
+      "temporal_gain": -0.3719,
+      "spatial_gain": -0.1451,
+      "passed": false
+    }
+  }
+}

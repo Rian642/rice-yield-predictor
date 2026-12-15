@@ -1,0 +1,119 @@
+{
+  "model": "GradientBoosting",
+  "random_split": {
+    "split": "random_stratified",
+    "permutation_r2_drop": {
+      "Province": {
+        "mean": 0.5301,
+        "std": 0.1085
+      },
+      "Wet_Season_Rainfall": {
+        "mean": 0.0109,
+        "std": 0.0122
+      },
+      "Dry_Season_Rainfall": {
+        "mean": 0.2452,
+        "std": 0.1106
+      },
+      "Dry_Months_Count": {
+        "mean": 0.0136,
+        "std": 0.011
+      },
+      "Avg_Temperature": {
+        "mean": 0.3141,
+        "std": 0.0889
+      },
+      "Max_Dry_Temp": {
+        "mean": 0.0542,
+        "std": 0.0214
+      },
+      "Avg_Humidity": {
+        "mean": 0.1529,
+        "std": 0.0447
+      }
+    },
+    "permutation_climate_share": {
+      "Wet_Season_Rainfall": 0.0138,
+      "Dry_Season_Rainfall": 0.31,
+      "Dry_Months_Count": 0.0172,
+      "Avg_Temperature": 0.3971,
+      "Max_Dry_Temp": 0.0685,
+      "Avg_Humidity": 0.1933
+    },
+    "impurity_all_features": {
+      "Province": 0.4109,
+      "Wet_Season_Rainfall": 0.0256,
+      "Dry_Season_Rainfall": 0.2265,
+      "Dry_Months_Count": 0.0031,
+      "Avg_Temperature": 0.18,
+      "Max_Dry_Temp": 0.0577,
+      "Avg_Humidity": 0.0963
+    },
+    "impurity_climate_share": {
+      "Wet_Season_Rainfall": 0.0435,
+      "Dry_Season_Rainfall": 0.3844,
+      "Dry_Months_Count": 0.0052,
+      "Avg_Temperature": 0.3055,
+      "Max_Dry_Temp": 0.0979,
+      "Avg_Humidity": 0.1635
+    }
+  },
+  "temporal_2023_split": {
+    "split": "2018-2022 -> 2023",
+    "permutation_r2_drop": {
+      "Province": {
+        "mean": 0.3044,
+        "std": 0.0572
+      },
+      "Wet_Season_Rainfall": {
+        "mean": 0.0073,
+        "std": 0.0055
+      },
+      "Dry_Season_Rainfall": {
+        "mean": 0.2358,
+        "std": 0.0627
+      },
+      "Dry_Months_Count": {
+        "mean": -0.0014,
+        "std": 0.0013
+      },
+      "Avg_Temperature": {
+        "mean": 0.1483,
+        "std": 0.0551
+      },
+      "Max_Dry_Temp": {
+        "mean": 0.0605,
+        "std": 0.0146
+      },
+      "Avg_Humidity": {
+        "mean": 0.0825,
+        "std": 0.0282
+      }
+    },
+    "permutation_climate_share": {
+      "Wet_Season_Rainfall": 0.0137,
+      "Dry_Season_Rainfall": 0.4412,
+      "Dry_Months_Count": 0.0,
+      "Avg_Temperature": 0.2775,
+      "Max_Dry_Temp": 0.1132,
+      "Avg_Humidity": 0.1544
+    },
+    "impurity_all_features": {
+      "Province": 0.3971,
+      "Wet_Season_Rainfall": 0.0151,
+      "Dry_Season_Rainfall": 0.2128,
+      "Dry_Months_Count": 0.0013,
+      "Avg_Temperature": 0.1617,
+      "Max_Dry_Temp": 0.0749,
+      "Avg_Humidity": 0.1371
+    },
+    "impurity_climate_share": {
+      "Wet_Season_Rainfall": 0.025,
+      "Dry_Season_Rainfall": 0.353,
+      "Dry_Months_Count": 0.0022,
+      "Avg_Temperature": 0.2681,
+      "Max_Dry_Temp": 0.1242,
+      "Avg_Humidity": 0.2275
+    }
+  }
+}

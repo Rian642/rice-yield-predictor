@@ -1,0 +1,171 @@
+Province,Island_Region,Year,Harvested_Area,Production,Yield,Rainfall,Humidity,Temperature,Climate_Is_Placeholder,Yield_Outlier_3SD
+Aceh,Sumatra,2018,329516,1861567,5.649398,2336,81,28,False,False
+Aceh,Sumatra,2019,310012,1714438,5.530231,1437,82,27,False,False
+Aceh,Sumatra,2020,317869,1757313,5.528419,1790,76,29,False,False
+Aceh,Sumatra,2021,297058,1634640,5.502764,2293,76,29,False,False
+Aceh,Sumatra,2022,271750,1509456,5.554576,1834,76,29,False,False
+Sumatera Utara,Sumatra,2018,408176,2108285,5.165137,2388,79,29,False,False
+Sumatera Utara,Sumatra,2019,413141,2078902,5.031943,1884,84,27,False,False
+Sumatera Utara,Sumatra,2020,388591,2040500,5.251022,2741,83,29,False,False
+Sumatera Utara,Sumatra,2021,385405,2004143,5.200096,2543,77,29,False,False
+Sumatera Utara,Sumatra,2022,411462,2088584,5.076007,3270,78,29,False,False
+Sumatera Barat,Sumatra,2018,313051,1483076,4.737490,3823,87,27,False,False
+Sumatera Barat,Sumatra,2019,311671,1482996,4.758210,4073,88,26,False,False
+Sumatera Barat,Sumatra,2020,295664,1387269,4.692046,4731,91,28,False,False
+Sumatera Barat,Sumatra,2021,272392,1317209,4.835711,5332,81,27,False,False
+Sumatera Barat,Sumatra,2022,271883,1373532,5.051923,4951,81,27,False,False
+Riau,Sumatra,2018,71448,266376,3.728250,2699,81,27,False,False
+Riau,Sumatra,2019,63142,230874,3.656425,1985,82,28,False,False
+Riau,Sumatra,2020,64733,243685,3.764463,2243,81,27,False,False
+Riau,Sumatra,2021,53062,217459,4.098206,3112,80,27,False,False
+Riau,Sumatra,2022,51054,213557,4.182963,3231,76,29,False,False
+Jambi,Sumatra,2018,86203,383046,4.443534,2643,85,27,False,False
+Jambi,Sumatra,2019,69536,309933,4.457159,2279,84,27,False,False
+Jambi,Sumatra,2020,84773,386413,4.558208,2952,86,27,False,False
+Jambi,Sumatra,2021,64412,298149,4.628780,3218,86,27,False,False
+Jambi,Sumatra,2022,60540,277744,4.587777,3266,86,27,False,False
+Sumatera Selatan,Sumatra,2018,581575,2994192,5.148419,2559,82,29,False,False
+Sumatera Selatan,Sumatra,2019,539317,2603396,4.827209,2032,86,28,False,False
+Sumatera Selatan,Sumatra,2020,551321,2743060,4.975432,2629,79,29,False,False
+Sumatera Selatan,Sumatra,2021,496242,2552443,5.143545,2598,79,29,False,False
+Sumatera Selatan,Sumatra,2022,513378,2775069,5.405508,3250,81,29,False,False
+Bengkulu,Sumatra,2018,65891,288811,4.383163,3048,77,29,False,False
+Bengkulu,Sumatra,2019,64407,296472,4.603102,1825,84,27,False,False
+Bengkulu,Sumatra,2020,64137,292834,4.565758,4273,77,29,False,False
+Bengkulu,Sumatra,2021,55705,271117,4.867014,3658,77,29,False,False
+Bengkulu,Sumatra,2022,57152,281610,4.927387,4519,77,28,False,False
+Lampung,Sumatra,2018,511941,2488642,4.861189,1659,80,27,False,False
+Lampung,Sumatra,2019,464103,2164089,4.662950,1719,78,27,False,False
+Lampung,Sumatra,2020,545149,2650290,4.861588,2435,83,27,False,False
+Lampung,Sumatra,2021,489573,2485453,5.076777,2111,82,27,False,False
+Lampung,Sumatra,2022,518256,2688160,5.186935,2099,78,29,False,False
+Kepulauan Bangka Belitung,Sumatra,2018,17234,45725,2.653186,2088,85,27,False,False
+Kepulauan Bangka Belitung,Sumatra,2019,17088,48806,2.856156,2338,88,27,False,False
+Kepulauan Bangka Belitung,Sumatra,2020,17841,57324,3.213049,2902,82,28,False,False
+Kepulauan Bangka Belitung,Sumatra,2021,18278,70496,3.856877,3013,82,28,False,False
+Kepulauan Bangka Belitung,Sumatra,2022,15108,61425,4.065727,3027,83,28,False,False
+Kepulauan Riau,Sumatra,2018,376,1097,2.917553,3004,85,27,False,False
+Kepulauan Riau,Sumatra,2019,356,1151,3.233146,1429,81,28,False,False
+Kepulauan Riau,Sumatra,2020,299,853,2.852843,2420,83,28,False,False
+Kepulauan Riau,Sumatra,2021,270,855,3.166667,2661,83,28,False,False
+Kepulauan Riau,Sumatra,2022,179,507,2.832402,2591,84,28,False,False
+DKI Jakarta,Java,2018,673,4899,7.279346,1545,74,29,False,False
+DKI Jakarta,Java,2019,623,3359,5.391653,1560,74,29,False,False
+DKI Jakarta,Java,2020,915,4544,4.966120,2832,76,29,False,False
+DKI Jakarta,Java,2021,560,3249,5.801786,2395,77,29,False,False
+DKI Jakarta,Java,2022,477,2338,4.901468,2136,77,28,False,False
+Jawa Barat,Java,2018,1707254,9647359,5.650805,2188,67,26,False,False
+Jawa Barat,Java,2019,1578836,9084957,5.754212,3556,81,26,False,False
+Jawa Barat,Java,2020,1586889,9016773,5.682044,4310,84,26,False,False
+Jawa Barat,Java,2021,1604109,9113573,5.681393,3787,88,26,False,False
+Jawa Barat,Java,2022,1662404,9433723,5.674748,3505,85,26,False,False
+Jawa Tengah,Java,2018,1821983,10499588,5.762726,1996,72,30,False,False
+Jawa Tengah,Java,2019,1678479,9655654,5.752621,1249,76,29,False,False
+Jawa Tengah,Java,2020,1666931,9489165,5.692596,2508,79,30,False,False
+Jawa Tengah,Java,2021,1696712,9618657,5.668998,2477,77,29,False,False
+Jawa Tengah,Java,2022,1688670,9356445,5.540718,2644,76,29,False,False
+DI Yogyakarta,Java,2018,93956,514935,5.480597,1566,75,28,False,False
+DI Yogyakarta,Java,2019,111477,533477,4.785534,2121,82,26,False,False
+DI Yogyakarta,Java,2020,110548,523396,4.734559,3058,78,28,False,False
+DI Yogyakarta,Java,2021,107506,556531,5.176744,2457,76,28,False,False
+DI Yogyakarta,Java,2022,110927,561700,5.063691,3161,78,27,False,False
+Jawa Timur,Java,2018,1751192,10203213,5.826439,2156,75,28,False,False
+Jawa Timur,Java,2019,1702426,9580934,5.627812,1885,74,25,False,False
+Jawa Timur,Java,2020,1754380,9944538,5.668406,2133,76,25,False,False
+Jawa Timur,Java,2021,1747481,9789588,5.602114,2448,77,25,False,False
+Jawa Timur,Java,2022,1693211,9526516,5.626302,3060,78,25,False,False
+Banten,Java,2018,344836,1687783,4.894451,1367,81,28,False,False
+Banten,Java,2019,303732,1470503,4.841449,1607,70,30,False,False
+Banten,Java,2020,325333,1655170,5.087618,2698,74,30,False,False
+Banten,Java,2021,318248,1603247,5.037728,2978,75,29,False,False
+Banten,Java,2022,337241,1788583,5.303575,2877,78,29,False,False
+Bali,Other,2018,110978,667069,6.010822,1564,80,28,False,False
+Bali,Other,2019,95319,579321,6.077707,1839,79,28,False,False
+Bali,Other,2020,90981,532168,5.849221,2585,81,28,False,False
+Bali,Other,2021,105201,618911,5.883128,2642,81,28,False,False
+Bali,Other,2022,112321,680602,6.059437,2834,81,28,False,False
+Nusa Tenggara Barat,Other,2018,289243,1460339,5.048831,1668,74,29,False,False
+Nusa Tenggara Barat,Other,2019,281666,1402182,4.978173,1718,73,29,False,False
+Nusa Tenggara Barat,Other,2020,273461,1317190,4.816738,1861,76,29,False,False
+Nusa Tenggara Barat,Other,2021,276212,1419560,5.139386,2200,79,29,False,False
+Nusa Tenggara Barat,Other,2022,270093,1452945,5.379425,2650,78,29,False,False
+Nusa Tenggara Timur,Other,2018,218233,899936,4.123739,1325,73,29,False,False
+Nusa Tenggara Timur,Other,2019,198867,811724,4.081743,955,69,29,False,False
+Nusa Tenggara Timur,Other,2020,181691,725024,3.990423,1237,70,30,False,False
+Nusa Tenggara Timur,Other,2021,174900,731878,4.184551,2050,72,30,False,False
+Nusa Tenggara Timur,Other,2022,183092,756050,4.129345,2183,74,29,False,False
+Kalimantan Barat,Kalimantan,2018,286476,799715,2.791560,3264,85,27,False,False
+Kalimantan Barat,Kalimantan,2019,290048,847875,2.923223,3037,79,29,False,False
+Kalimantan Barat,Kalimantan,2020,256575,778170,3.032914,3673,80,29,False,False
+Kalimantan Barat,Kalimantan,2021,223166,711898,3.189993,2918,79,29,False,False
+Kalimantan Barat,Kalimantan,2022,241479,731226,3.028114,3041,80,29,False,False
+Kalimantan Tengah,Kalimantan,2018,147572,514769,3.488257,2684,81,27,False,False
+Kalimantan Tengah,Kalimantan,2019,146145,443561,3.035075,2333,82,27,False,False
+Kalimantan Tengah,Kalimantan,2020,143275,457952,3.196315,2852,86,28,False,False
+Kalimantan Tengah,Kalimantan,2021,125870,381190,3.028442,2908,87,27,False,False
+Kalimantan Tengah,Kalimantan,2022,108227,343919,3.177756,3259,84,27,False,False
+Kalimantan Selatan,Kalimantan,2018,323091,1327492,4.108725,2464,76,29,False,False
+Kalimantan Selatan,Kalimantan,2019,356246,1342862,3.769480,1919,71,29,False,False
+Kalimantan Selatan,Kalimantan,2020,289836,1150307,3.968820,3142,78,29,False,False
+Kalimantan Selatan,Kalimantan,2021,254264,1016314,3.997082,3581,79,28,False,False
+Kalimantan Selatan,Kalimantan,2022,214909,819419,3.812865,2738,79,28,False,False
+Kalimantan Timur,Kalimantan,2018,64961,262774,4.045104,2002,76,29,False,False
+Kalimantan Timur,Kalimantan,2019,69708,253818,3.641160,2367,86,28,False,False
+Kalimantan Timur,Kalimantan,2020,73568,262435,3.567244,4072,87,28,False,False
+Kalimantan Timur,Kalimantan,2021,66269,244678,3.692194,3074,84,28,False,False
+Kalimantan Timur,Kalimantan,2022,64970,239425,3.685162,3314,83,27,False,False
+Kalimantan Utara,Kalimantan,2018,13707,45064,3.287663,2775,84,28,False,False
+Kalimantan Utara,Kalimantan,2019,10295,33357,3.240117,2279,82,28,False,False
+Kalimantan Utara,Kalimantan,2020,9883,33574,3.397147,2357,83,28,False,False
+Kalimantan Utara,Kalimantan,2021,8881,29967,3.374282,2879,84,27,False,False
+Kalimantan Utara,Kalimantan,2022,8604,30534,3.548815,2065,84,27,False,False
+Sulawesi Utara,Sulawesi,2018,70353,326930,4.646994,3052,82,27,False,False
+Sulawesi Utara,Sulawesi,2019,62020,277776,4.478813,2204,77,28,False,False
+Sulawesi Utara,Sulawesi,2020,61828,248879,4.025345,3429,77,29,False,False
+Sulawesi Utara,Sulawesi,2021,59183,232885,3.934998,4596,80,28,False,False
+Sulawesi Utara,Sulawesi,2022,58196,243730,4.188089,3530,80,28,False,False
+Sulawesi Tengah,Sulawesi,2018,201279,926979,4.605443,490,79,28,False,False
+Sulawesi Tengah,Sulawesi,2019,186100,844904,4.540054,637,78,28,False,False
+Sulawesi Tengah,Sulawesi,2020,178067,792249,4.449162,954,80,28,False,False
+Sulawesi Tengah,Sulawesi,2021,182187,867013,4.758918,1001,81,27,False,False
+Sulawesi Tengah,Sulawesi,2022,168993,744409,4.404969,879,80,27,False,False
+Sulawesi Selatan,Sulawesi,2018,1185484,5952616,5.021254,3515,80,28,False,False
+Sulawesi Selatan,Sulawesi,2019,1010189,5054167,5.003190,1858,72,29,False,False
+Sulawesi Selatan,Sulawesi,2020,976258,4708465,4.822972,3339,77,29,False,False
+Sulawesi Selatan,Sulawesi,2021,985158,5090637,5.167331,4234,79,29,False,False
+Sulawesi Selatan,Sulawesi,2022,1038084,5360169,5.163521,4651,80,28,False,False
+Sulawesi Tenggara,Sulawesi,2018,136674,538876,3.942784,1749,81,27,False,False
+Sulawesi Tenggara,Sulawesi,2019,132344,519707,3.926940,1988,85,27,False,False
+Sulawesi Tenggara,Sulawesi,2020,133697,532773,3.984929,2317,86,27,False,False
+Sulawesi Tenggara,Sulawesi,2021,127517,530029,4.156536,2275,87,27,False,False
+Sulawesi Tenggara,Sulawesi,2022,118259,478958,4.050077,2695,80,29,False,False
+Gorontalo,Sulawesi,2018,56632,269540,4.759500,1539,82,27,False,False
+Gorontalo,Sulawesi,2019,49010,231211,4.717629,910,80,28,False,False
+Gorontalo,Sulawesi,2020,48686,227627,4.675410,1457,85,27,False,False
+Gorontalo,Sulawesi,2021,48714,234393,4.811615,2286,86,27,False,False
+Gorontalo,Sulawesi,2022,46823,240135,5.128569,2083,77,29,False,False
+Sulawesi Barat,Sulawesi,2018,65304,316478,4.846227,1605,79,28,False,False
+Sulawesi Barat,Sulawesi,2019,62581,300142,4.796056,885,78,28,False,False
+Sulawesi Barat,Sulawesi,2020,64826,345050,5.322710,1413,79,28,False,False
+Sulawesi Barat,Sulawesi,2021,59763,311072,5.205093,2271,82,28,False,False
+Sulawesi Barat,Sulawesi,2022,69324,353513,5.099432,2396,85,27,False,False
+Maluku,Other,2018,29052,116229,4.000723,2552,85,27,False,False
+Maluku,Other,2019,25977,98255,3.782384,2286,84,27,False,False
+Maluku,Other,2020,28668,110447,3.852623,4494,85,27,False,False
+Maluku,Other,2021,28320,116804,4.124435,5307,87,27,False,False
+Maluku,Other,2022,23988,92601,3.860305,3766,82,29,False,False
+Maluku Utara,Other,2018,13413,49047,3.656676,2336,82,28,False,False
+Maluku Utara,Other,2019,11701,37946,3.242971,1785,81,28,False,False
+Maluku Utara,Other,2020,10302,43383,4.211124,2175,86,28,False,False
+Maluku Utara,Other,2021,7782,28051,3.604600,3080,85,27,False,False
+Maluku Utara,Other,2022,6416,24486,3.816397,2914,85,27,False,False
+Papua Barat,Other,2018,7767,24967,3.214497,1585,84,28,False,False
+Papua Barat,Other,2019,7192,29944,4.163515,2158,85,27,False,False
+Papua Barat,Other,2020,7571,24378,3.219918,3927,85,27,False,False
+Papua Barat,Other,2021,6415,26927,4.197506,3812,86,27,False,False
+Papua Barat,Other,2022,5461,23964,4.388207,1549,84,28,False,False
+Papua,Other,2018,52412,223119,4.257021,2991,83,28,False,False
+Papua,Other,2019,54132,235340,4.347521,1823,77,28,False,False
+Papua,Other,2020,52728,166002,3.148270,1502,75,28,False,False
+Papua,Other,2021,64985,286280,4.405324,2028,76,28,False,False
+Papua,Other,2022,49742,193944,3.898999,2576,84,28,False,False

@@ -1,0 +1,117 @@
+{
+  "raw_file": "/home/rian/rice-yield-predictor/data/raw/Data_Tanaman_Padi_Indonesia_2018-2023_Erlin_New.csv",
+  "total_rows": 204,
+  "modeling_rows": 170,
+  "missing_values": 0,
+  "transposed_blocks_fixed": {
+    "kalimantan_rows_total": 30,
+    "kalimantan_rows_modified": 28,
+    "sulawesi_rows_total": 36,
+    "sulawesi_rows_modified": 30,
+    "total_block_rows": 66,
+    "total_rows_modified": 58
+  },
+  "placeholder_2023_climate_rows": 34,
+  "yield_stats_before": {
+    "overall": {
+      "count": 204,
+      "min": 0.1158,
+      "max": 110.0967,
+      "mean": 7.1948,
+      "stdev": 13.8619
+    },
+    "Kalimantan": {
+      "count": 30,
+      "min": 0.1158,
+      "max": 94.0527,
+      "mean": 10.5493,
+      "stdev": 20.6421
+    },
+    "Sulawesi": {
+      "count": 36,
+      "min": 0.2099,
+      "max": 110.0967,
+      "mean": 13.8558,
+      "stdev": 26.0624
+    }
+  },
+  "yield_stats_after": {
+    "overall": {
+      "count": 204,
+      "min": 2.6532,
+      "max": 7.2793,
+      "mean": 4.5239,
+      "stdev": 0.866
+    },
+    "Kalimantan": {
+      "count": 30,
+      "min": 2.7916,
+      "max": 4.1087,
+      "mean": 3.4602,
+      "stdev": 0.3718
+    },
+    "Sulawesi": {
+      "count": 36,
+      "min": 3.9269,
+      "max": 5.3227,
+      "mean": 4.6285,
+      "stdev": 0.4235
+    }
+  },
+  "outliers_3sd": [],
+  "notable_extremes_2sd": [],
+  "top_5_yields": [
+    {
+      "Province": "DKI Jakarta",
+      "Year": 2018,
+      "Yield": 7.2793
+    },
+    {
+      "Province": "Bali",
+      "Year": 2019,
+      "Yield": 6.0777
+    },
+    {
+      "Province": "Bali",
+      "Year": 2022,
+      "Yield": 6.0594
+    },
+    {
+      "Province": "Bali",
+      "Year": 2023,
+      "Yield": 6.0415
+    },
+    {
+      "Province": "Bali",
+      "Year": 2018,
+      "Yield": 6.0108
+    }
+  ],
+  "bottom_5_yields": [
+    {
+      "Province": "Kepulauan Bangka Belitung",
+      "Year": 2018,
+      "Yield": 2.6532
+    },
+    {
+      "Province": "Kalimantan Barat",
+      "Year": 2018,
+      "Yield": 2.7916
+    },
+    {
+      "Province": "Kepulauan Riau",
+      "Year": 2022,
+      "Yield": 2.8324
+    },
+    {
+      "Province": "Kepulauan Riau",
+      "Year": 2020,
+      "Yield": 2.8528
+    },
+    {
+      "Province": "Kepulauan Bangka Belitung",
+      "Year": 2019,
+      "Yield": 2.8562
+    }
+  ]
+}

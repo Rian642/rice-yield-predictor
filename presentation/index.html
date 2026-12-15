@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Climate Impact on Indonesian Rice Yield — Cobalt Grid Deck</title>
+
+<!-- Google Fonts: Newsreader (400 only, normal & italic), Hanken Grotesk (400 & 600), DM Mono (400 & 500) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================
+   CSS CUSTOM PROPERTIES (COBALT GRID THEME)
+   Edit these root tokens to customize palette or fonts
+   =========================================== */
+:root {
+    --stage-bg: #121528;
+    --slide-bg: #F0EBDE;
+    --paper: #F0EBDE;
+    --paper-2: #E6E0CE;
+    --ink: #1F2BE0;
+    --ink-soft: #5560E5;
+    --grid: rgba(31, 43, 224, 0.10);
+    --ink-faint: rgba(31, 43, 224, 0.18);
+
+    --font-display: 'Newsreader', Georgia, serif;
+    --font-body: 'Hanken Grotesk', sans-serif;
+    --font-mono: 'DM Mono', ui-monospace, monospace;
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border-radius: 0;
+}
+
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES
+   Include this ENTIRE file in every presentation.
+   Slides are authored at 1920x1080 and scaled as a whole.
+   =========================================== */
+
+/* 1. Lock the browser viewport */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 2. Full-window deck viewport */
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 3. Fixed 1920x1080 design canvas.
+   JavaScript sets transform: translate(...) scale(...). */
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
+
+/* 4. Slides stack inside the fixed stage.
+   Content must be laid out at 1920x1080, not reflowed per device. */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
+
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* 5. Keep media inside authored slide bounds */
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 6. Presentation chrome stays outside the slide design system */
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* 7. Print one fixed-size slide per page */
+@media print {
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
+
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .deck-controls {
+        display: none !important;
+    }
+}
+
+/* 8. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+/* ===========================================
+   COBALT GRID CANVAS, PERMANENT GRAPH PAPER & CHROME
+   =========================================== */
+.deck-stage {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+}
+
+/* Permanent 38x38px graph-paper grid behind every slide */
+.deck-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 38px 38px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.slide {
+    background: transparent;
+    color: var(--ink);
+    transition: opacity 280ms ease, visibility 280ms ease;
+    z-index: 2;
+}
+
+.slide.active,
+.slide.visible {
+    z-index: 5;
+}
+
+/* Universal Hairline Frame & Chrome */
+.chrome-hairline-top {
+    position: absolute;
+    top: 26px;
+    left: 72px;
+    right: 72px;
+    height: 1.5px;
+    background: var(--ink);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.chrome-hairline-bottom {
+    position: absolute;
+    bottom: 24px;
+    left: 72px;
+    right: 72px;
+    height: 1.5px;
+    background: var(--ink);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.nav-hint {
+    position: absolute;
+    left: 72px;
+    bottom: 46px;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0.48;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.pagenum {
+    position: absolute;
+    right: 72px;
+    bottom: 46px;
+    font-family: var(--font-mono);
+    font-size: 19px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* Safe Content Container inside chrome (1776 x 922 px) */
+.frame {
+    position: absolute;
+    inset: 64px 72px 94px 72px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===========================================
+   REVEAL ANIMATIONS
+   =========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s var(--ease-out-expo),
+                transform 0.55s var(--ease-out-expo);
+}
+
+.slide.visible .reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide.visible .reveal-d1 { transition-delay: 0.05s; }
+.slide.visible .reveal-d2 { transition-delay: 0.13s; }
+.slide.visible .reveal-d3 { transition-delay: 0.21s; }
+.slide.visible .reveal-d4 { transition-delay: 0.29s; }
+.slide.visible .reveal-d5 { transition-delay: 0.37s; }
+
+/* ===========================================
+   SHARED TYPOGRAPHY & STRUCTURAL COMPONENTS (LARGE READABLE SCALE)
+   =========================================== */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid var(--ink);
+    margin-bottom: 26px;
+    flex-shrink: 0;
+}
+
+.topbar-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 68px;
+    line-height: 0.96;
+    letter-spacing: -0.008em;
+    color: var(--ink);
+}
+
+.topbar-tag {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 20px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding-bottom: 6px;
+}
+
+.micro {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.micro-sm {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.mono-tag {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1.25;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+}
+
+.body-copy {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.40;
+    color: var(--ink);
+}
+
+.body-compact {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 23px;
+    line-height: 1.36;
+    color: var(--ink);
+}
+
+.serif-heading {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.06;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+}
+
+.serif-sub {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 31px;
+    line-height: 1.12;
+    color: var(--ink);
+}
+
+.vstack-label {
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    opacity: 0.50;
+    z-index: 6;
+    pointer-events: none;
+}
+
+/* Signature 8x8 QR-Block Patch */
+.qr-block {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 2px;
+    width: 96px;
+    height: 96px;
+    background: var(--paper);
+    padding: 5px;
+    box-shadow: 0 0 0 1.5px var(--paper);
+}
+
+.qr-cell {
+    background: var(--paper);
+}
+
+.qr-cell.on {
+    background: var(--ink);
+}
+
+/* Pixel-Glitch Column Wrapper */
+.pixel-glitch {
+    position: absolute;
+    top: 64px;
+    bottom: 94px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.pixel-glitch.right {
+    right: 72px;
+    width: 320px;
+}
+
+.pixel-glitch.left {
+    left: 72px;
+    width: 270px;
+}
+
+/* ===========================================
+   SLIDE 01: COVER
+   =========================================== */
+.cover-content {
+    position: relative;
+    z-index: 6;
+    width: 1320px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px 0 12px 0;
+}
+
+.cover-kicker {
+    margin-bottom: 22px;
+}
+
+.cover-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 124px;
+    line-height: 0.94;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+    margin-bottom: 32px;
+}
+
+.cover-title em {
+    font-style: italic;
+}
+
+.cover-sub {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 42px;
+    line-height: 1.24;
+    color: var(--ink-soft);
+    max-width: 1120px;
+}
+
+.cover-meta {
+    display: flex;
+    gap: 48px;
+    padding-top: 22px;
+    border-top: 1.5px solid var(--ink);
+    width: 1240px;
+}
+
+.cover-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cover-qr {
+    position: absolute;
+    right: 110px;
+    top: 108px;
+    z-index: 8;
+}
+
+/* ===========================================
+   SLIDE 02: 01 / BACKGROUND PROBLEM
+   =========================================== */
+.stat-trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 44px;
+    padding: 8px 0 28px 0;
+    border-bottom: 1px solid var(--ink-faint);
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.vbig-numeral {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 128px;
+    line-height: 0.92;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+}
+
+.two-col-wide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    flex: 1;
+}
+
+.col-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.bullet-list li {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 14px;
+    align-items: baseline;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--ink-faint);
+}
+
+.bullet-list li:last-child {
+    border-bottom: none;
+}
+
+/* ===========================================
+   SLIDE 03: 02 / DATASET
+   =========================================== */
+.dataset-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 52px;
+    margin-bottom: 24px;
+    flex: 1;
+}
+
+.dossier-box {
+    border-top: 1.5px solid var(--ink);
+    padding-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.kv-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ink-faint);
+    align-items: baseline;
+}
+
+.impact-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    border-top: 1.5px solid var(--ink);
+    padding-top: 20px;
+}
+
+.impact-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.impact-num {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 52px;
+    line-height: 1;
+    color: var(--ink);
+}
+
+/* ===========================================
+   SLIDE 04: 03 / ML PIPELINE ARCHITECTURE
+   =========================================== */
+.pipeline-flow {
+    display: grid;
+    grid-template-columns: 1fr 44px 1fr 44px 1fr 44px 1fr;
+    align-items: stretch;
+    margin-bottom: 32px;
+}
+
+.flow-box {
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 175px;
+}
+
+.flow-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 30px;
+    color: var(--ink);
+}
+
+.model-ledger {
+    display: flex;
+    flex-direction: column;
+    border-top: 1.5px solid var(--ink);
+}
+
+.model-ledger-row {
+    display: grid;
+    grid-template-columns: 72px 350px 1fr 270px;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--ink-faint);
+    align-items: baseline;
+}
+
+/* ===========================================
+   SLIDE 05: 04A / EDA & PREPROCESSING (AUDIT)
+   =========================================== */
+.audit-index {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+}
+
+.audit-row {
+    display: grid;
+    grid-template-columns: 78px 360px 1fr 1fr;
+    gap: 32px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--ink-faint);
+    align-items: start;
+}
+
+.audit-row:last-child {
+    border-bottom: 1.5px solid var(--ink);
+}
+
+.audit-num {
+    font-family: var(--font-display);
+    font-size: 64px;
+    line-height: 0.9;
+    color: var(--ink);
+}
+
+/* ===========================================
+   SLIDE 06: 04B / FEATURE ENGINEERING & MERGE
+   =========================================== */
+.fe-layout {
+    display: grid;
+    grid-template-columns: 1.42fr 1fr;
+    gap: 48px;
+    flex: 1;
+}
+
+.fe-table {
+    display: flex;
+    flex-direction: column;
+}
+
+.fe-head {
+    display: grid;
+    grid-template-columns: 245px 215px 1fr;
+    gap: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--ink);
+}
+
+.fe-row {
+    display: grid;
+    grid-template-columns: 245px 215px 1fr;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--ink-faint);
+    align-items: baseline;
+}
+
+.checks-col {
+    border-left: 1.5px solid var(--ink);
+    padding-left: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.check-item {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--ink-faint);
+    align-items: baseline;
+}
+
+.check-item:last-child {
+    border-bottom: none;
+}
+
+/* ===========================================
+   SLIDE 07: 05 / TRAINING
+   =========================================== */
+.training-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 56px;
+    flex: 1;
+}
+
+.split-diagrams {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.split-card {
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.split-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.bar-diagram {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 5px;
+    height: 22px;
+}
+
+.cell-train {
+    background: var(--ink);
+}
+
+.cell-test {
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+}
+
+.training-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-top: 1.5px solid var(--ink);
+    padding-top: 22px;
+}
+
+.hyper-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    border: 1.5px solid var(--ink);
+    padding: 20px 22px;
+    background: var(--paper);
+}
+
+.hyper-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* ===========================================
+   SLIDE 08: 06 / EVALUATION (LEDGER + PIXEL STACK)
+   =========================================== */
+.eval-layout {
+    display: grid;
+    grid-template-columns: 1.28fr 1fr;
+    gap: 48px;
+    flex: 1;
+}
+
+.r2-guide {
+    padding: 10px 16px;
+    border: 1px solid var(--ink-faint);
+    background: var(--paper);
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ledger-table {
+    display: flex;
+    flex-direction: column;
+}
+
+.ledger-head {
+    display: grid;
+    grid-template-columns: 1.48fr 0.6fr 0.6fr 0.6fr 1.08fr;
+    gap: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--ink);
+}
+
+.ledger-row {
+    display: grid;
+    grid-template-columns: 1.48fr 0.6fr 0.6fr 0.6fr 1.08fr;
+    gap: 14px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--ink-faint);
+    align-items: baseline;
+}
+
+.delta-up::before { content: "↑ "; }
+.delta-down { opacity: 0.65; }
+.delta-down::before { content: "↓ "; }
+.delta-flat { opacity: 0.65; }
+.delta-flat::before { content: "— "; }
+
+.variance-note {
+    margin-top: 20px;
+    padding: 18px 22px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Pixel-Stack Bar Chart */
+.pixel-chart-wrap {
+    border-left: 1.5px solid var(--ink);
+    padding-left: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.pixel-chart-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    flex: 1;
+    padding-top: 12px;
+}
+
+.pixel-bars-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px;
+    align-items: end;
+    height: 420px;
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid var(--ink);
+}
+
+.pixel-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    justify-content: flex-end;
+}
+
+.pixel-val {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    color: var(--ink);
+}
+
+.pixel-stack {
+    width: 100%;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+}
+
+.pcell {
+    height: 22px;
+    width: 100%;
+    background: var(--grid);
+}
+
+.pcell.on {
+    background: var(--ink);
+}
+
+.pixel-ticks {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px;
+    padding-top: 14px;
+    text-align: center;
+}
+
+.pixel-ticks .mono-tag {
+    font-size: 17px;
+}
+
+/* ===========================================
+   SLIDE 09: 07 / DEPLOYMENT (STREAMLIT MVP)
+   =========================================== */
+.app-showcase {
+    display: grid;
+    grid-template-columns: 550px 1fr;
+    gap: 36px;
+    flex: 1;
+}
+
+.mock-sidebar {
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.mock-select {
+    border: 1.5px solid var(--ink);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 22px;
+}
+
+.slider-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.slider-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 19px;
+}
+
+.slider-track {
+    position: relative;
+    height: 4px;
+    background: var(--ink-faint);
+}
+
+.slider-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: var(--ink);
+}
+
+.slider-thumb {
+    position: absolute;
+    top: -6px;
+    width: 14px;
+    height: 16px;
+    background: var(--ink);
+}
+
+.mock-btn {
+    border: 1.5px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 16px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 17px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.mock-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.kpi-trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.kpi-box {
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.kpi-val {
+    font-family: var(--font-display);
+    font-size: 58px;
+    line-height: 0.95;
+    color: var(--ink);
+}
+
+.mock-chart-panel {
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    padding: 24px 28px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.verify-bar {
+    border-top: 1.5px solid var(--ink);
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ===========================================
+   SLIDE 10: 08 / REFLECTION — MANIFESTO
+   =========================================== */
+.manifesto-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 48px 10px 48px;
+}
+
+.manifesto-quote {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: italic;
+    font-size: 58px;
+    line-height: 1.14;
+    letter-spacing: -0.008em;
+    color: var(--ink);
+    max-width: 1580px;
+    margin: auto 0;
+}
+
+.manifesto-quote .roman {
+    font-style: normal;
+}
+
+.manifesto-footer {
+    border-top: 1px solid var(--ink);
+    padding-top: 26px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 44px;
+}
+
+.manifesto-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ===========================================
+   SLIDE 11: 09 / REFLECTION — COLOPHON & FUTURE
+   =========================================== */
+.colophon-content {
+    position: relative;
+    z-index: 6;
+    margin-left: 340px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 8px 0 6px 0;
+}
+
+.colophon-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 78px;
+    line-height: 0.96;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-top: 12px;
+}
+
+.future-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 44px;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    padding: 24px 0;
+}
+
+.future-item {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 14px;
+    align-items: baseline;
+}
+
+.colophon-credits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.colophon-qr {
+    position: absolute;
+    left: 108px;
+    bottom: 136px;
+    z-index: 8;
+}
+
+/* ===========================================
+   INLINE EDITING CONTROLS (OUTSIDE SLIDE CANVAS)
+   Controlled strictly by JS hover timeout (no CSS sibling hack)
+   =========================================== */
+.edit-hotzone {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 80px;
+    height: 80px;
+    z-index: 10000;
+    cursor: pointer;
+}
+
+.edit-toggle {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 10001;
+    padding: 8px 14px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.edit-toggle.show,
+.edit-toggle.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.edit-toggle.active {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.edit-bar {
+    position: fixed;
+    top: 16px;
+    left: 148px;
+    z-index: 10001;
+    display: none;
+    gap: 8px;
+}
+
+.edit-bar.visible {
+    display: flex;
+}
+
+.edit-btn {
+    padding: 8px 12px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.edit-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+body.editing [data-editable] {
+    outline: 1px dashed rgba(31, 43, 224, 0.45);
+    outline-offset: 4px;
+    cursor: text;
+}
+</style>
+</head>
+<body>
+
+<!-- Inline editing hotzone & controls (outside slide design system) -->
+<div class="edit-hotzone" title="Hover or click to toggle inline edit mode (E)"></div>
+<button class="edit-toggle" id="editToggle" type="button" aria-label="Toggle inline editing (E)">Edit [E]</button>
+<div class="edit-bar" id="editBar">
+    <button class="edit-btn" id="exportHtmlBtn" type="button">Export HTML</button>
+    <button class="edit-btn" id="resetEditsBtn" type="button">Reset Edits</button>
+</div>
+
+<div class="deck-viewport">
+    <main class="deck-stage" id="deckStage" aria-label="Presentation slides">
+        <!-- Universal Chrome Frame -->
+        <div class="chrome-hairline-top" aria-hidden="true"></div>
+        <div class="chrome-hairline-bottom" aria-hidden="true"></div>
+        <div class="nav-hint" aria-hidden="true">← → NAVIGATE · SPACE NEXT · E EDIT</div>
+        <div class="pagenum" id="pageNum" aria-live="polite">01 / 11</div>
+
+        <!-- =================================================================
+             SLIDE 01 — COVER
+             Speaker Cue: Introduce topic in plain terms: weather impact on Indonesian rice yields.
+             ================================================================= -->
+        <section class="slide active visible" data-slide="1">
+            <svg class="pixel-glitch right" viewBox="0 0 320 922" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                    <pattern id="scanlines-r" width="12" height="922" patternUnits="userSpaceOnUse">
+                        <line x1="2" y1="0" x2="2" y2="922" stroke="#1F2BE0" stroke-width="2"/>
+                        <line x1="8" y1="0" x2="8" y2="922" stroke="#1F2BE0" stroke-width="2"/>
+                    </pattern>
+                </defs>
+                <rect x="30" y="0" width="290" height="175" fill="url(#scanlines-r)"/>
+                <rect x="100" y="175" width="220" height="190" fill="url(#scanlines-r)"/>
+                <rect x="60" y="365" width="260" height="175" fill="url(#scanlines-r)"/>
+                <rect x="155" y="540" width="165" height="190" fill="url(#scanlines-r)"/>
+                <rect x="215" y="730" width="105" height="192" fill="url(#scanlines-r)"/>
+            </svg>
+
+            <div class="cover-qr" aria-hidden="true">
+                <div class="qr-block">
+                    <div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div>
+                    <div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div>
+                    <div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div>
+                    <div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell"></div>
+                    <div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div>
+                    <div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div>
+                    <div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div>
+                    <div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div>
+                </div>
+            </div>
+
+            <div class="frame">
+                <div class="cover-content">
+                    <div>
+                        <p class="micro cover-kicker reveal reveal-d1" data-editable>Machine Learning &amp; Seasonal Weather Analysis</p>
+                        <h1 class="cover-title reveal reveal-d2" data-editable>Climate Impact on<br><em>Indonesian Rice Yield</em></h1>
+                        <p class="cover-sub reveal reveal-d3" data-editable>How seasonal rainfall and heat affect rice harvests across all 34 Indonesian provinces (2018–2023).</p>
+                    </div>
+                    <div class="cover-meta reveal reveal-d4">
+                        <div class="cover-meta-item">
+                            <span class="micro-sm">Data</span>
+                            <span class="mono-tag" data-editable>BPS Yields + NASA Weather (204 rows)</span>
+                        </div>
+                        <div class="cover-meta-item">
+                            <span class="micro-sm">Testing</span>
+                            <span class="mono-tag" data-editable>Random · Future Years · New Provinces</span>
+                        </div>
+                        <div class="cover-meta-item">
+                            <span class="micro-sm">App</span>
+                            <span class="mono-tag" data-editable>Interactive Streamlit Dashboard</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 02 — 01 / BACKGROUND PROBLEM
+             Speaker Cue: Explain food security urgency and why standard random ML splits mislead.
+             ================================================================= -->
+        <section class="slide" data-slide="2">
+            <div class="vstack-label" aria-hidden="true">01 · BACKGROUND PROBLEM</div>
+            <div class="frame">
+                <header class="topbar reveal reveal-d1">
+                    <h2 class="topbar-title" data-editable>Why Rice Yield &amp; Climate Matter</h2>
+                    <span class="topbar-tag">01 / Background Problem</span>
+                </header>
+
+                <div class="stat-trio reveal reveal-d2">
+                    <div class="stat-card">
+                        <div class="vbig-numeral" data-editable>270M+</div>
+                        <p class="body-compact" data-editable>Indonesians relying on rice as their daily staple food.</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="vbig-numeral" data-editable>-1.4%</div>
+                        <p class="body-compact" data-editable>National rice output drop during the 2023 El Niño drought.</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="vbig-numeral" data-editable>34</div>
+                        <p class="body-compact" data-editable>Provinces spanning wet rainforests to dry monsoonal islands.</p>
+                    </div>
+                </div>
+
+                <div class="two-col-wide reveal reveal-d3">
+                    <div class="col-panel">
+                        <span class="micro">Why This Is Urgent</span>
+                        <ul class="bullet-list">
+                            <li>
+                                <span class="mono-tag">01</span>
+                                <span class="body-copy" data-editable><strong>Drought Risk:</strong> El Niño dries out rice fields and delays planting across key farming islands.</span>
+                            </li>
+                            <li>
+                                <span class="mono-tag">02</span>
+                                <span class="body-copy" data-editable><strong>Global Goals:</strong> Directly supports SDG #2 (Zero Hunger) and SDG #13 (Climate Action).</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-panel">
+                        <span class="micro">Why Essential for This Course</span>
+                        <ul class="bullet-list">
+                            <li>
+                                <span class="mono-tag">03</span>
+                                <span class="body-copy" data-editable><strong>Hidden Testing Trap:</strong> Standard random tests let models memorize each province's usual yield instead of learning weather effects.</span>
+                            </li>
+                            <li>
+                                <span class="mono-tag">04</span>
+                                <span class="body-copy" data-editable><strong>Full ML Lifecycle:</strong> Covers real data cleaning, domain features, future-year testing, and a live web app.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 03 — 02 / DATASET
+             Speaker Cue: Explain BPS yield target and NASA satellite weather inputs in plain language.
+             ================================================================= -->
+        <section class="slide" data-slide="3">
+            <div class="vstack-label" aria-hidden="true">02 · OUR DATASET</div>
+            <div class="frame">
+                <header class="topbar reveal reveal-d1">
+                    <h2 class="topbar-title" data-editable>Our Dataset: Rice Yields + Satellite Weather</h2>
+                    <span class="topbar-tag">02 / Dataset · 204 Rows</span>
+                </header>
+
+                <div class="dataset-grid reveal reveal-d2">
+                    <div class="dossier-box">
+                        <span class="micro">Government Rice Data — BPS</span>
+                        <div class="kv-row">
+                            <span class="mono-tag">Size</span>
+                            <span class="body-copy" data-editable>34 provinces × 6 years (2018–2023) = 204 rows</span>
+                        </div>
+                        <div class="kv-row">
+                            <span class="mono-tag">Target</span>
+                            <span class="body-copy" data-editable>Yield = Harvest ÷ Land Area (tons per hectare)</span>
+                        </div>
+                        <div class="kv-row">
+                            <span class="mono-tag">Range</span>
+                            <span class="body-copy" data-editable>2.65 – 7.28 t/ha (Average: 4.52 t/ha)</span>
+                        </div>
+                        <div class="kv-row">
+                            <span class="mono-tag">Map</span>
+                            <span class="body-copy" data-editable>Kept 34 consistent provinces (avoids 2023–24 Papua split)</span>
+                        </div>
+                    </div>
+
+                    <div class="dossier-box">
+                        <span class="micro">NASA Satellite Weather — POWER</span>
+                        <div class="kv-row">
+                            <span class="mono-tag">Source</span>
+                            <span class="body-copy" data-editable>2,448 monthly records (34 provinces × 72 months)</span>
+                        </div>
+                        <div class="kv-row">
+                            <span class="mono-tag">Measures</span>
+                            <span class="body-copy" data-editable>Rainfall, Avg Temp, Peak Heat, and Humidity</span>
+                        </div>
+                        <div class="kv-row">
+                            <span class="mono-tag">Inputs</span>
+                            <span class="body-copy" data-editable>Province Name + 6 seasonal weather features</span>
+                        </div>
+                        <div class="kv-row">
+                            <span class="mono-tag">Impact</span>
+                            <span class="body-copy" data-editable>Replaces broken yearly data &amp; uncovers drought signals</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="impact-strip reveal reveal-d3">
+                    <div class="impact-cell">
+                        <span class="micro-sm">Completeness</span>
+                        <span class="impact-num" data-editable>0 Blanks</span>
+                        <span class="body-compact" data-editable>Clean across all 204 rows</span>
+                    </div>
+                    <div class="impact-cell">
+                        <span class="micro-sm">Monthly Archive</span>
+                        <span class="impact-num" data-editable>2,448</span>
+                        <span class="body-compact" data-editable>Monthly NASA weather records</span>
+                    </div>
+                    <div class="impact-cell">
+                        <span class="micro-sm">Weather Inputs</span>
+                        <span class="impact-num" data-editable>6</span>
+                        <span class="body-compact" data-editable>Seasonal weather features</span>
+                    </div>
+                    <div class="impact-cell">
+                        <span class="micro-sm">Location Share</span>
+                        <span class="impact-num" data-editable>91.2%</span>
+                        <span class="body-compact" data-editable>Yield difference tied to location</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 04 — 03 / ML PIPELINE ARCHITECTURE
+             Speaker Cue: Explain the 4-step pipeline and why each of the 3 models was chosen.
+             ================================================================= -->
+        <section class="slide" data-slide="4">
+            <div class="vstack-label" aria-hidden="true">03 · ML PIPELINE</div>
+            <div class="frame">
+                <header class="topbar reveal reveal-d1">
+                    <h2 class="topbar-title" data-editable>How Our Machine Learning Pipeline Works</h2>
+                    <span class="topbar-tag">03 / ML Pipeline Architecture</span>
+                </header>
+
+                <div class="pipeline-flow reveal reveal-d2">
+                    <div class="flow-box">
+                        <span class="micro-sm">01 · Inputs</span>
+                        <h3 class="serif-sub" data-editable>7 Features</h3>
+                        <p class="mono-tag" data-editable>Province + 6 Weather</p>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">→</div>
+                    <div class="flow-box">
+                        <span class="micro-sm">02 · Prepare</span>
+                        <h3 class="serif-sub" data-editable>Clean &amp; Scale</h3>
+                        <p class="mono-tag" data-editable>Encode + Scale Numbers</p>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">→</div>
+                    <div class="flow-box">
+                        <span class="micro-sm">03 · Compare</span>
+                        <h3 class="serif-sub" data-editable>3 ML Models</h3>
+                        <p class="mono-tag" data-editable>LR · Random Forest · GB</p>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">→</div>
+                    <div class="flow-box">
+                        <span class="micro-sm">04 · Final App</span>
+                        <h3 class="serif-sub" data-editable>Gradient Boosting</h3>
+                        <p class="mono-tag" data-editable>+ 90% Confidence Range</p>
+                    </div>
+                </div>
+
+                <div class="model-ledger reveal reveal-d3">
+                    <div class="model-ledger-row">
+                        <span class="mono-tag">01</span>
+                        <h3 class="serif-heading" data-editable>Linear Regression</h3>
+                        <p class="body-copy" data-editable>Simple straight-line baseline. Captures each province's usual yield, but misses curved weather effects.</p>
+                        <span class="mono-tag" data-editable>BASELINE CHECK</span>
+                    </div>
+                    <div class="model-ledger-row">
+                        <span class="mono-tag">02</span>
+                        <h3 class="serif-heading" data-editable>Random Forest</h3>
+                        <p class="body-copy" data-editable>Averages many independent decision trees. Handles non-linear weather thresholds reliably.</p>
+                        <span class="mono-tag" data-editable>TREE ENSEMBLE</span>
+                    </div>
+                    <div class="model-ledger-row">
+                        <span class="mono-tag">03</span>
+                        <h3 class="serif-heading" data-editable>Gradient Boosting</h3>
+                        <p class="body-copy" data-editable>Builds trees sequentially so each fixes past errors. Best on droughts + builds 90% ranges.</p>
+                        <span class="mono-tag" data-editable>CHOSEN MODEL</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 05 — 04A / EDA & PREPROCESSING (AUDIT & CLEANING)
+             Speaker Cue: Walk through the 3 raw data bugs as a detective story.
+             ================================================================= -->
+        <section class="slide" data-slide="5">
+            <div class="vstack-label" aria-hidden="true">04A · EDA &amp; DATA CLEANING</div>
+            <div class="frame">
+                <header class="topbar reveal reveal-d1">
+                    <h2 class="topbar-title" data-editable>3 Big Data Bugs We Found &amp; Fixed</h2>
+                    <span class="topbar-tag">04A / EDA &amp; Preprocessing</span>
+                </header>
+
+                <div class="audit-index">
+                    <div class="audit-row reveal reveal-d2">
+                        <div class="audit-num">01</div>
+                        <div>
+                            <span class="micro-sm">Bug 1 · Scrambled Rows</span>
+                            <h3 class="serif-heading" data-editable>Scrambled Harvest Rows</h3>
+                        </div>
+                        <p class="body-copy" data-editable><strong>Found:</strong> 66 rows in Kalimantan (30) &amp; Sulawesi (36) were pasted sideways, showing impossible yields up to <strong>110.1 t/ha</strong>.</p>
+                        <div>
+                            <span class="micro-sm">How &amp; Why We Fixed It</span>
+                            <p class="body-compact" data-editable>Re-aligned rows back to the right provinces (58 fixed), restoring realistic <strong>2.65–7.28 t/ha</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="audit-row reveal reveal-d3">
+                        <div class="audit-num">02</div>
+                        <div>
+                            <span class="micro-sm">Bug 2 · Frozen 2023</span>
+                            <h3 class="serif-heading" data-editable>Copy-Pasted 2023 Weather</h3>
+                        </div>
+                        <p class="body-copy" data-editable><strong>Found:</strong> Every province in 2023 had identical fake numbers (<strong>2,555 mm rain, 80% humidity, 28 °C</strong>).</p>
+                        <div>
+                            <span class="micro-sm">How &amp; Why We Fixed It</span>
+                            <p class="body-compact" data-editable>Replaced all 6 years with NASA satellite weather so 2023 uses the exact same data source.</p>
+                        </div>
+                    </div>
+
+                    <div class="audit-row reveal reveal-d4">
+                        <div class="audit-num">03</div>
+                        <div>
+                            <span class="micro-sm">Bug 3 · Hidden Droughts</span>
+                            <h3 class="serif-heading" data-editable>Yearly Totals Hid Droughts</h3>
+                        </div>
+                        <p class="body-copy" data-editable><strong>Found:</strong> Full-year rain totals averaged out dry spells, making rain look useless (<strong>0.54% impact</strong>).</p>
+                        <div>
+                            <span class="micro-sm">How &amp; Why We Fixed It</span>
+                            <p class="body-compact" data-editable>Split rain into Wet vs. Dry seasons — Dry-Season Rain jumped to <strong>#1 (44.1% impact)</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 06 — 04B / FEATURE ENGINEERING & MERGE INTEGRITY
+             Speaker Cue: Show the 6 plain-English seasonal features and 5 merge checks.
+             ================================================================= -->
+        <section class="slide" data-slide="6">
+            <div class="vstack-label" aria-hidden="true">04B · FEATURE ENGINEERING</div>
+            <div class="frame">
+                <header class="topbar reveal reveal-d1">
+                    <h2 class="topbar-title" data-editable>6 Seasonal Features &amp; 5 Data Checks</h2>
+                    <span class="topbar-tag">04B / Feature Engineering</span>
+                </header>
+
+                <div class="fe-layout">
+                    <div class="fe-table reveal reveal-d2">
+                        <div class="fe-head">
+                            <span class="micro-sm">Feature</span>
+                            <span class="micro-sm">How Measured</span>
+                            <span class="micro-sm">Why It Matters</span>
+                        </div>
+                        <div class="fe-row">
+                            <span class="mono-tag" data-editable>Dry-Season Rain</span>
+                            <span class="mono-tag">Sum · May–Oct</span>
+                            <span class="body-compact" data-editable>Water available during the dry crop season.</span>
+                        </div>
+                        <div class="fe-row">
+                            <span class="mono-tag" data-editable>Wet-Season Rain</span>
+                            <span class="mono-tag">Sum · Nov–Apr</span>
+                            <span class="body-compact" data-editable>Peak monsoon rain for main planting &amp; flood risk.</span>
+                        </div>
+                        <div class="fe-row">
+                            <span class="mono-tag" data-editable>Dry Months</span>
+                            <span class="mono-tag">Count &lt; 100 mm</span>
+                            <span class="body-compact" data-editable>Months too dry for rice (Oldeman rule).</span>
+                        </div>
+                        <div class="fe-row">
+                            <span class="mono-tag" data-editable>Avg Temperature</span>
+                            <span class="mono-tag">Mean · 12 Mos</span>
+                            <span class="body-compact" data-editable>Overall yearly heat across growing cycles.</span>
+                        </div>
+                        <div class="fe-row">
+                            <span class="mono-tag" data-editable>Peak Dry Heat</span>
+                            <span class="mono-tag">Max · May–Oct</span>
+                            <span class="body-compact" data-editable>Hottest dry-season spike stressing rice grains.</span>
+                        </div>
+                        <div class="fe-row">
+                            <span class="mono-tag" data-editable>Avg Humidity</span>
+                            <span class="mono-tag">Mean · 12 Mos</span>
+                            <span class="body-compact" data-editable>Air moisture linked to plant water loss &amp; pests.</span>
+                        </div>
+                    </div>
+
+                    <div class="checks-col reveal reveal-d3">
+                        <span class="micro">5 Checks Proving Clean Merge</span>
+                        <div class="check-item">
+                            <span class="mono-tag">01</span>
+                            <span class="body-compact" data-editable><strong>Exact Province Match:</strong> All 34 province keys match 1-to-1.</span>
+                        </div>
+                        <div class="check-item">
+                            <span class="mono-tag">02</span>
+                            <span class="body-compact" data-editable><strong>Leap-Year Math:</strong> Daily rain × exact days per month (skipping summary month 13).</span>
+                        </div>
+                        <div class="check-item">
+                            <span class="mono-tag">03</span>
+                            <span class="body-compact" data-editable><strong>No Error Codes:</strong> Blocked NASA -999.0 missing-value placeholders.</span>
+                        </div>
+                        <div class="check-item">
+                            <span class="mono-tag">04</span>
+                            <span class="body-compact" data-editable><strong>Zero Missing Cells:</strong> Verified exact 204 rows and 0 blanks after join.</span>
+                        </div>
+                        <div class="check-item">
+                            <span class="mono-tag">05</span>
+                            <span class="body-compact" data-editable><strong>Real-World Check:</strong> 2022 La Niña (1,332 mm dry rain) vs. 2023 El Niño (746 mm).</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 07 — 05 / TRAINING
+             Speaker Cue: Explain the 3 progressively harder tests and strict zero-leakage tuning.
+             ================================================================= -->
+        <section class="slide" data-slide="7">
+            <div class="vstack-label" aria-hidden="true">05 · TRAINING &amp; SPLITS</div>
+            <div class="frame">
+                <header class="topbar reveal reveal-d1">
+                    <h2 class="topbar-title" data-editable>How We Trained &amp; Tested the Models</h2>
+                    <span class="topbar-tag">05 / Training Method</span>
+                </header>
+
+                <div class="training-layout">
+                    <div class="split-diagrams reveal reveal-d2">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="micro">3 Increasingly Harder Tests</span>
+                            <span class="mono-tag">■ Train &nbsp; □ Test</span>
+                        </div>
+
+                        <div class="split-card">
+                            <div class="split-card-top">
+                                <span class="micro">01 · Random Split</span>
+                                <span class="mono-tag" data-editable>170 Train / 34 Test</span>
+                            </div>
+                            <div class="bar-diagram" aria-hidden="true">
+                                <div class="cell-train"></div><div class="cell-train"></div><div class="cell-test"></div><div class="cell-train"></div><div class="cell-train"></div><div class="cell-train"></div>
+                                <div class="cell-train"></div><div class="cell-test"></div><div class="cell-train"></div><div class="cell-train"></div><div class="cell-train"></div><div class="cell-train"></div>
+                            </div>
+                            <p class="body-compact" data-editable>Tests known provinces on mixed years (easiest check).</p>
+                        </div>
+
+                        <div class="split-card">
+                            <div class="split-card-top">
+                                <span class="micro">02 · Future-Year Test</span>
+                                <span class="mono-tag" data-editable>4 Expanding Windows</span>
+                            </div>
+                            <div class="bar-diagram" aria-hidden="true">
+                                <div class="cell-train"></div><div class="cell-train"></div><div class="cell-train"></div><div class="cell-train"></div><div class="cell-train"></div><div class="cell-train"></div>
+                                <div class="cell-train"></div><div class="cell-train"></div><div class="cell-train"></div><div class="cell-train"></div><div class="cell-test"></div><div class="cell-test"></div>
+                            </div>
+                            <p class="body-compact" data-editable>Trains only on past years to predict the next year (including 2023 El Niño).</p>
+                        </div>
+
+                        <div class="split-card">
+                            <div class="split-card-top">
+                                <span class="micro">03 · Unseen-Province Test</span>
+                                <span class="mono-tag" data-editable>27 Train / 7 Hidden</span>
+                            </div>
+                            <div class="bar-diagram" aria-hidden="true">
+                                <div class="cell-train"></div><div class="cell-train"></div><div class="cell-train"></div><div class="cell-train"></div><div class="cell-train"></div><div class="cell-train"></div>
+                                <div class="cell-train"></div><div class="cell-train"></div><div class="cell-train"></div><div class="cell-test"></div><div class="cell-test"></div><div class="cell-test"></div>
+                            </div>
+                            <p class="body-compact" data-editable>Hides 7 whole provinces to test if weather alone predicts new areas.</p>
+                        </div>
+                    </div>
+
+                    <div class="training-right reveal reveal-d3">
+                        <div>
+                            <span class="micro">Fair Tuning Without Peeking</span>
+                            <h3 class="serif-heading" style="margin: 12px 0 14px 0;" data-editable>5-Fold Tuning Inside Training</h3>
+                            <p class="body-copy" data-editable>All scaling and settings were tuned strictly inside training folds. Test data stayed locked away so the model could never peek.</p>
+                        </div>
+
+                        <div>
+                            <span class="micro" style="display: block; margin-bottom: 12px;">Final Tuned Gradient Boosting Settings</span>
+                            <div class="hyper-grid">
+                                <div class="hyper-item">
+                                    <span class="micro-sm">Learning Rate: 0.05</span>
+                                    <span class="body-compact" data-editable>Slow careful steps avoid memorizing noise</span>
+                                </div>
+                                <div class="hyper-item">
+                                    <span class="micro-sm">Max Depth: 3</span>
+                                    <span class="body-compact" data-editable>Shallow trees stop overfitting on 204 rows</span>
+                                </div>
+                                <div class="hyper-item">
+                                    <span class="micro-sm">50 Trees Total</span>
+                                    <span class="body-compact" data-editable>Caps complexity for better future accuracy</span>
+                                </div>
+                                <div class="hyper-item">
+                                    <span class="micro-sm">90% Range Pair</span>
+                                    <span class="body-compact" data-editable>Extra 5th &amp; 95th quantile models show risk</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 08 — 06 / EVALUATION (LEDGER + PIXEL-STACK CHART)
+             Speaker Cue: Point to the R2 guide first, then compare models and show Dry-Season Rain at #1.
+             ================================================================= -->
+        <section class="slide" data-slide="8">
+            <div class="vstack-label" aria-hidden="true">06 · EVALUATION RESULTS</div>
+            <div class="frame">
+                <header class="topbar reveal reveal-d1">
+                    <h2 class="topbar-title" data-editable>Model Accuracy &amp; Top Weather Drivers</h2>
+                    <span class="topbar-tag">06 / Evaluation Results</span>
+                </header>
+
+                <div class="eval-layout">
+                    <div class="reveal reveal-d2">
+                        <div class="r2-guide">
+                            <span class="micro-sm">R² Score Guide</span>
+                            <span class="mono-tag" data-editable>1.0 = Perfect · 0.0 = Average Guess · &lt;0 = Worse</span>
+                        </div>
+
+                        <div class="ledger-table">
+                            <div class="ledger-head">
+                                <span class="micro-sm">Test Type</span>
+                                <span class="micro-sm">LR</span>
+                                <span class="micro-sm">RF</span>
+                                <span class="micro-sm">GB</span>
+                                <span class="micro-sm">Result</span>
+                            </div>
+                            <div class="ledger-row">
+                                <span class="body-compact" data-editable>Random Split (170/34)</span>
+                                <span class="mono-tag">0.915</span>
+                                <span class="mono-tag">0.698</span>
+                                <span class="mono-tag">0.769</span>
+                                <span class="mono-tag delta-up">PASS (≥0.75)</span>
+                            </div>
+                            <div class="ledger-row">
+                                <span class="body-compact" data-editable>Future-Year Avg (4 yrs)</span>
+                                <span class="mono-tag">0.798</span>
+                                <span class="mono-tag">0.361</span>
+                                <span class="mono-tag">0.426</span>
+                                <span class="mono-tag delta-flat">YEAR DRIFT</span>
+                            </div>
+                            <div class="ledger-row">
+                                <span class="body-compact" data-editable>2023 El Niño Future Test</span>
+                                <span class="mono-tag">0.815</span>
+                                <span class="mono-tag">0.677</span>
+                                <span class="mono-tag">0.682</span>
+                                <span class="mono-tag delta-up">PASS (≥0.60)</span>
+                            </div>
+                            <div class="ledger-row">
+                                <span class="body-compact" data-editable>Unseen Provinces (Names)</span>
+                                <span class="mono-tag">-0.027</span>
+                                <span class="mono-tag">-0.173</span>
+                                <span class="mono-tag">-0.172</span>
+                                <span class="mono-tag delta-down">NO BASELINE</span>
+                            </div>
+                            <div class="ledger-row">
+                                <span class="body-compact" data-editable>Unseen Provinces (Island)</span>
+                                <span class="mono-tag">-0.023</span>
+                                <span class="mono-tag">0.126</span>
+                                <span class="mono-tag">+0.139</span>
+                                <span class="mono-tag delta-up">+0.31 GAIN</span>
+                            </div>
+                        </div>
+
+                        <div class="variance-note">
+                            <span class="micro-sm">Key Insight</span>
+                            <p class="body-compact" data-editable><strong>91.2%</strong> of yield difference is <em>location</em> (soil &amp; irrigation); <strong>8.8%</strong> is <em>year-to-year weather</em> (SD 0.167 t/ha).</p>
+                        </div>
+                    </div>
+
+                    <div class="pixel-chart-wrap reveal reveal-d3">
+                        <div>
+                            <span class="micro">Which Weather Factor Matters Most?</span>
+                            <p class="body-compact" style="margin-top: 8px;" data-editable>Share of climate impact on the 2023 test (Province baseline drop = 0.304 R²).</p>
+                        </div>
+
+                        <div class="pixel-chart-area">
+                            <div class="pixel-bars-row" aria-label="Climate feature permutation importance bar chart">
+                                <!-- 44.1% -> 11/12 cells -->
+                                <div class="pixel-col">
+                                    <span class="pixel-val">44.1%</span>
+                                    <div class="pixel-stack">
+                                        <div class="pcell on"></div><div class="pcell on"></div><div class="pcell on"></div><div class="pcell on"></div>
+                                        <div class="pcell on"></div><div class="pcell on"></div><div class="pcell on"></div><div class="pcell on"></div>
+                                        <div class="pcell on"></div><div class="pcell on"></div><div class="pcell on"></div><div class="pcell"></div>
+                                    </div>
+                                </div>
+                                <!-- 27.8% -> 7/12 cells -->
+                                <div class="pixel-col">
+                                    <span class="pixel-val">27.8%</span>
+                                    <div class="pixel-stack">
+                                        <div class="pcell on"></div><div class="pcell on"></div><div class="pcell on"></div><div class="pcell on"></div>
+                                        <div class="pcell on"></div><div class="pcell on"></div><div class="pcell on"></div><div class="pcell"></div>
+                                        <div class="pcell"></div><div class="pcell"></div><div class="pcell"></div><div class="pcell"></div>
+                                    </div>
+                                </div>
+                                <!-- 15.4% -> 4/12 cells -->
+                                <div class="pixel-col">
+                                    <span class="pixel-val">15.4%</span>
+                                    <div class="pixel-stack">
+                                        <div class="pcell on"></div><div class="pcell on"></div><div class="pcell on"></div><div class="pcell on"></div>
+                                        <div class="pcell"></div><div class="pcell"></div><div class="pcell"></div><div class="pcell"></div>
+                                        <div class="pcell"></div><div class="pcell"></div><div class="pcell"></div><div class="pcell"></div>
+                                    </div>
+                                </div>
+                                <!-- 11.3% -> 3/12 cells -->
+                                <div class="pixel-col">
+                                    <span class="pixel-val">11.3%</span>
+                                    <div class="pixel-stack">
+                                        <div class="pcell on"></div><div class="pcell on"></div><div class="pcell on"></div><div class="pcell"></div>
+                                        <div class="pcell"></div><div class="pcell"></div><div class="pcell"></div><div class="pcell"></div>
+                                        <div class="pcell"></div><div class="pcell"></div><div class="pcell"></div><div class="pcell"></div>
+                                    </div>
+                                </div>
+                                <!-- 1.4% -> 1/12 cells -->
+                                <div class="pixel-col">
+                                    <span class="pixel-val">1.4%</span>
+                                    <div class="pixel-stack">
+                                        <div class="pcell on"></div><div class="pcell"></div><div class="pcell"></div><div class="pcell"></div>
+                                        <div class="pcell"></div><div class="pcell"></div><div class="pcell"></div><div class="pcell"></div>
+                                        <div class="pcell"></div><div class="pcell"></div><div class="pcell"></div><div class="pcell"></div>
+                                    </div>
+                                </div>
+                                <!-- 0.0% -> 0/12 cells -->
+                                <div class="pixel-col">
+                                    <span class="pixel-val">0.0%</span>
+                                    <div class="pixel-stack">
+                                        <div class="pcell"></div><div class="pcell"></div><div class="pcell"></div><div class="pcell"></div>
+                                        <div class="pcell"></div><div class="pcell"></div><div class="pcell"></div><div class="pcell"></div>
+                                        <div class="pcell"></div><div class="pcell"></div><div class="pcell"></div><div class="pcell"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pixel-ticks">
+                                <span class="mono-tag">DRY RAIN</span>
+                                <span class="mono-tag">AVG TEMP</span>
+                                <span class="mono-tag">HUMIDITY</span>
+                                <span class="mono-tag">PEAK HEAT</span>
+                                <span class="mono-tag">WET RAIN</span>
+                                <span class="mono-tag">DRY MOS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 09 — 07 / DEPLOYMENT (STREAMLIT MVP)
+             Speaker Cue: Show how anyone can test "what-if" weather scenarios in the live Streamlit app.
+             ================================================================= -->
+        <section class="slide" data-slide="9">
+            <div class="vstack-label" aria-hidden="true">07 · DEPLOYMENT · APP.PY</div>
+            <div class="frame">
+                <header class="topbar reveal reveal-d1">
+                    <h2 class="topbar-title" data-editable>Live Interactive Web App (Streamlit)</h2>
+                    <span class="topbar-tag">07 / Deployment · app.py</span>
+                </header>
+
+                <div class="app-showcase">
+                    <div class="mock-sidebar reveal reveal-d2">
+                        <span class="micro">User Controls</span>
+                        <div class="mock-select">
+                            <span data-editable>Jawa Timur (34 Provinces)</span>
+                            <span>▾</span>
+                        </div>
+                        <div class="slider-item">
+                            <div class="slider-head"><span>Dry-Season Rain</span><span>745 mm</span></div>
+                            <div class="slider-track"><div class="slider-fill" style="width: 38%;"></div><div class="slider-thumb" style="left: 38%;"></div></div>
+                        </div>
+                        <div class="slider-item">
+                            <div class="slider-head"><span>Wet-Season Rain</span><span>1,410 mm</span></div>
+                            <div class="slider-track"><div class="slider-fill" style="width: 62%;"></div><div class="slider-thumb" style="left: 62%;"></div></div>
+                        </div>
+                        <div class="slider-item">
+                            <div class="slider-head"><span>Dry Months</span><span>3 mos</span></div>
+                            <div class="slider-track"><div class="slider-fill" style="width: 50%;"></div><div class="slider-thumb" style="left: 50%;"></div></div>
+                        </div>
+                        <div class="slider-item">
+                            <div class="slider-head"><span>Avg Temperature</span><span>27.4 °C</span></div>
+                            <div class="slider-track"><div class="slider-fill" style="width: 55%;"></div><div class="slider-thumb" style="left: 55%;"></div></div>
+                        </div>
+                        <div class="slider-item">
+                            <div class="slider-head"><span>Peak Dry Heat</span><span>32.7 °C</span></div>
+                            <div class="slider-track"><div class="slider-fill" style="width: 72%;"></div><div class="slider-thumb" style="left: 72%;"></div></div>
+                        </div>
+                        <div class="slider-item">
+                            <div class="slider-head"><span>Avg Humidity</span><span>79.8 %</span></div>
+                            <div class="slider-track"><div class="slider-fill" style="width: 48%;"></div><div class="slider-thumb" style="left: 48%;"></div></div>
+                        </div>
+                        <div class="mock-btn" data-editable>Reset to 2018–2023 Average</div>
+                    </div>
+
+                    <div class="mock-main reveal reveal-d3">
+                        <div class="kpi-trio">
+                            <div class="kpi-box">
+                                <span class="micro-sm">Predicted Yield</span>
+                                <span class="kpi-val" data-editable>5.64 t/ha</span>
+                                <span class="mono-tag" data-editable>90% Range: 5.21 – 5.98</span>
+                            </div>
+                            <div class="kpi-box">
+                                <span class="micro-sm">Vs. Usual Yield</span>
+                                <span class="kpi-val" data-editable>-0.08</span>
+                                <span class="mono-tag" data-editable>Province 6-year avg</span>
+                            </div>
+                            <div class="kpi-box">
+                                <span class="micro-sm">Safe Bounds</span>
+                                <span class="kpi-val" data-editable>34 / 34</span>
+                                <span class="mono-tag" data-editable>Real observed limits</span>
+                            </div>
+                        </div>
+
+                        <div class="mock-chart-panel">
+                            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                                <span class="micro">Interactive Dry-Season Rain Simulation</span>
+                                <span class="mono-tag">PLOTLY UNCERTAINTY BAND</span>
+                            </div>
+                            <svg viewBox="0 0 980 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <line x1="20" y1="185" x2="960" y2="185" stroke="#1F2BE0" stroke-width="1.5"/>
+                                <line x1="20" y1="25" x2="20" y2="185" stroke="#1F2BE0" stroke-width="1.5"/>
+                                <polygon points="40,140 180,127 340,113 500,99 680,93 860,91 940,90 940,133 860,135 680,137 500,143 340,155 180,167 40,175" fill="rgba(31, 43, 224, 0.10)"/>
+                                <polyline points="40,157 180,147 340,134 500,121 680,115 860,113 940,111" stroke="#1F2BE0" stroke-width="3"/>
+                                <rect x="494" y="115" width="12" height="12" fill="#1F2BE0"/>
+                            </svg>
+                            <div class="verify-bar">
+                                <span class="mono-tag" data-editable>Cached Fast Models (app.py)</span>
+                                <span class="mono-tag" data-editable>5 / 5 Automated AppTests Passing (3.34s)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 10 — 08 / REFLECTION — INSIGHTS & FUTURE IMPACT
+             Speaker Cue: Pause and share the key lessons learned in plain English.
+             ================================================================= -->
+        <section class="slide" data-slide="10">
+            <div class="vstack-label" aria-hidden="true">08 · REFLECTION — INSIGHTS</div>
+            <div class="frame">
+                <header class="topbar reveal reveal-d1">
+                    <h2 class="topbar-title" data-editable>What We Learned &amp; Future Impact</h2>
+                    <span class="topbar-tag">08 / Reflection</span>
+                </header>
+
+                <div class="manifesto-wrap">
+                    <p class="manifesto-quote reveal reveal-d2" data-editable>
+                        “Fixing broken data and separating <span class="roman">wet vs. dry seasons</span> mattered far more than picking a fancier algorithm — and <span class="roman">testing on future years</span> kept our results honest.”
+                    </p>
+
+                    <div class="manifesto-footer reveal reveal-d3">
+                        <div class="manifesto-col">
+                            <span class="micro-sm">01 · Clean Data Wins</span>
+                            <p class="body-compact" data-editable>Fixing 66 scrambled rows and copy-pasted 2023 weather unlocked real signals no algorithm could rescue.</p>
+                        </div>
+                        <div class="manifesto-col">
+                            <span class="micro-sm">02 · Honest Testing Matters</span>
+                            <p class="body-compact" data-editable>Random tests hide 91.2% location memorization; future-year and unseen-province splits show true limits.</p>
+                        </div>
+                        <div class="manifesto-col">
+                            <span class="micro-sm">03 · Impact on Future Work</span>
+                            <p class="body-compact" data-editable>Builds lasting habits for future courses: audit raw data first, design domain features, and automate tests.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 11 — 09 / REFLECTION — FURTHER DEVELOPMENTS (COLOPHON)
+             Speaker Cue: Share 4 realistic next steps and open the floor for questions.
+             ================================================================= -->
+        <section class="slide" data-slide="11">
+            <!-- Pixel-glitch anchored LEFT, mirroring Slide 01 -->
+            <svg class="pixel-glitch left" viewBox="0 0 270 922" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                    <pattern id="scanlines-l" width="12" height="922" patternUnits="userSpaceOnUse">
+                        <line x1="2" y1="0" x2="2" y2="922" stroke="#1F2BE0" stroke-width="2"/>
+                        <line x1="8" y1="0" x2="8" y2="922" stroke="#1F2BE0" stroke-width="2"/>
+                    </pattern>
+                </defs>
+                <rect x="0" y="0" width="245" height="175" fill="url(#scanlines-l)"/>
+                <rect x="0" y="175" width="185" height="190" fill="url(#scanlines-l)"/>
+                <rect x="0" y="365" width="220" height="175" fill="url(#scanlines-l)"/>
+                <rect x="0" y="540" width="140" height="190" fill="url(#scanlines-l)"/>
+                <rect x="0" y="730" width="85" height="192" fill="url(#scanlines-l)"/>
+            </svg>
+
+            <div class="colophon-qr" aria-hidden="true">
+                <div class="qr-block">
+                    <div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div>
+                    <div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div>
+                    <div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div>
+                    <div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell"></div>
+                    <div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div>
+                    <div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div>
+                    <div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div>
+                    <div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div><div class="qr-cell on"></div><div class="qr-cell"></div><div class="qr-cell on"></div>
+                </div>
+            </div>
+
+            <div class="frame">
+                <div class="colophon-content">
+                    <div class="reveal reveal-d1">
+                        <span class="micro">09 / Reflection — Further Developments</span>
+                        <h2 class="colophon-title" data-editable>Where This Project<br>Goes Next</h2>
+                    </div>
+
+                    <div class="future-grid reveal reveal-d2">
+                        <div class="future-item">
+                            <span class="mono-tag">01</span>
+                            <div>
+                                <h3 class="serif-sub" data-editable>District-Level Data (Kabupaten)</h3>
+                                <p class="body-compact" data-editable>Expand from 204 provincial rows to ~3,000+ local district records.</p>
+                            </div>
+                        </div>
+                        <div class="future-item">
+                            <span class="mono-tag">02</span>
+                            <div>
+                                <h3 class="serif-sub" data-editable>Planting Seasons &amp; Lost Land</h3>
+                                <p class="body-compact" data-editable>Track each crop cycle and drought-shrunk farmland, not just yield per hectare.</p>
+                            </div>
+                        </div>
+                        <div class="future-item">
+                            <span class="mono-tag">03</span>
+                            <div>
+                                <h3 class="serif-sub" data-editable>Farm &amp; Satellite Inputs</h3>
+                                <p class="body-compact" data-editable>Add irrigation access, soil quality, fertilizer, and satellite greenness (NDVI).</p>
+                            </div>
+                        </div>
+                        <div class="future-item">
+                            <span class="mono-tag">04</span>
+                            <div>
+                                <h3 class="serif-sub" data-editable>Island-Specific Weather Models</h3>
+                                <p class="body-compact" data-editable>Match dry seasons to each region and model weather shifts separately from location.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="colophon-credits reveal reveal-d3">
+                        <div>
+                            <span class="micro-sm">Data Sources</span>
+                            <p class="mono-tag" style="margin-top: 8px; line-height: 1.45;" data-editable>BPS Rice Stats (2018–2023)<br>NASA POWER Weather API</p>
+                        </div>
+                        <div>
+                            <span class="micro-sm">Tools &amp; Tests</span>
+                            <p class="mono-tag" style="margin-top: 8px; line-height: 1.45;" data-editable>scikit-learn · Streamlit · Plotly<br>5 / 5 pytest AppTests Passing</p>
+                        </div>
+                        <div>
+                            <span class="micro-sm">Closing</span>
+                            <p class="mono-tag" style="margin-top: 8px; line-height: 1.45;" data-editable>Thank You<br>Questions &amp; Discussion</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   Handles 1920x1080 stage scaling, keyboard, wheel, touch, and page counter
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = Array.from(document.querySelectorAll('.slide'));
+        this.stage = document.getElementById('deckStage');
+        this.pageNum = document.getElementById('pageNum');
+        this.currentSlide = 0;
+        this.wheelLocked = false;
+        this.touchStartX = 0;
+
+        this.setupStageScale();
+        this.setupKeyboardNav();
+        this.setupWheelNav();
+        this.setupTouchNav();
+
+        const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+        const initial = hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0;
+        this.showSlide(initial);
+    }
+
+    setupStageScale() {
+        const scale = () => {
+            const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+            const x = (window.innerWidth - 1920 * factor) / 2;
+            const y = (window.innerHeight - 1080 * factor) / 2;
+            this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+        };
+        scale();
+        window.addEventListener('resize', scale);
+    }
+
+    setupKeyboardNav() {
+        document.addEventListener('keydown', (e) => {
+            if (e.target && e.target.isContentEditable) return;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') {
+                e.preventDefault();
+                this.next();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+                e.preventDefault();
+                this.prev();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                this.showSlide(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                this.showSlide(this.slides.length - 1);
+            }
+        });
+    }
+
+    setupWheelNav() {
+        window.addEventListener('wheel', (e) => {
+            if (this.wheelLocked || Math.abs(e.deltaY) < 20) return;
+            this.wheelLocked = true;
+            if (e.deltaY > 0) this.next();
+            else this.prev();
+            setTimeout(() => { this.wheelLocked = false; }, 420);
+        }, { passive: true });
+    }
+
+    setupTouchNav() {
+        window.addEventListener('touchstart', (e) => {
+            this.touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+
+        window.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].clientX - this.touchStartX;
+            if (Math.abs(dx) > 48) {
+                if (dx < 0) this.next();
+                else this.prev();
+            }
+        }, { passive: true });
+    }
+
+    next() {
+        this.showSlide(this.currentSlide + 1);
+    }
+
+    prev() {
+        this.showSlide(this.currentSlide - 1);
+    }
+
+    showSlide(index) {
+        this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
+        this.slides.forEach((slide, i) => {
+            const active = i === this.currentSlide;
+            slide.classList.toggle('active', active);
+            slide.classList.toggle('visible', active);
+        });
+        const num = String(this.currentSlide + 1).padStart(2, '0');
+        const tot = String(this.slides.length).padStart(2, '0');
+        this.pageNum.textContent = `${num} / ${tot}`;
+        history.replaceState(null, '', `#slide-${this.currentSlide + 1}`);
+    }
+}
+
+/* ===========================================
+   INLINE EDITOR CONTROLLER
+   Uses JS 400ms hover timeout, localStorage v2, and HTML export
+   =========================================== */
+class InlineEditor {
+    constructor() {
+        this.storageKey = 'cobalt-grid-rice-yield-edits-v2';
+        this.isActive = false;
+        this.editables = Array.from(document.querySelectorAll('[data-editable]'));
+        this.defaults = this.editables.map((el) => el.innerHTML);
+        this.toggleBtn = document.getElementById('editToggle');
+        this.editBar = document.getElementById('editBar');
+        this.restoreEdits();
+        this.bindEvents();
+    }
+
+    restoreEdits() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(this.storageKey) || 'null');
+            if (Array.isArray(saved) && saved.length === this.editables.length) {
+                this.editables.forEach((el, idx) => { el.innerHTML = saved[idx]; });
+            }
+        } catch (_) {
+            // Ignore malformed storage entries
+        }
+    }
+
+    saveEdits() {
+        try {
+            const snapshot = this.editables.map((el) => el.innerHTML);
+            localStorage.setItem(this.storageKey, JSON.stringify(snapshot));
+        } catch (_) {
+            // Ignore quota errors
+        }
+    }
+
+    toggleEditMode() {
+        this.isActive = !this.isActive;
+        document.body.classList.toggle('editing', this.isActive);
+        this.toggleBtn.classList.toggle('active', this.isActive);
+        this.toggleBtn.classList.toggle('show', this.isActive);
+        this.editBar.classList.toggle('visible', this.isActive);
+        this.toggleBtn.textContent = this.isActive ? 'Done [E]' : 'Edit [E]';
+        this.editables.forEach((el) => {
+            el.setAttribute('contenteditable', this.isActive ? 'true' : 'false');
+        });
+        if (!this.isActive) this.saveEdits();
+    }
+
+    exportHtml() {
+        if (this.isActive) this.toggleEditMode();
+        const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'rice_yield_cobalt_grid.html';
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    resetEdits() {
+        this.editables.forEach((el, idx) => { el.innerHTML = this.defaults[idx]; });
+        localStorage.removeItem(this.storageKey);
+    }
+
+    bindEvents() {
+        this.editables.forEach((el) => {
+            el.addEventListener('input', () => this.saveEdits());
+        });
+        document.getElementById('exportHtmlBtn').addEventListener('click', () => this.exportHtml());
+        document.getElementById('resetEditsBtn').addEventListener('click', () => this.resetEdits());
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && this.isActive) {
+                e.preventDefault();
+                this.exportHtml();
+            }
+        });
+    }
+}
+
+const presentation = new SlidePresentation();
+const editor = new InlineEditor();
+
+// 1. Click handler on the toggle button
+document.getElementById('editToggle').addEventListener('click', () => {
+    editor.toggleEditMode();
+});
+
+// 2. Hotzone hover with 400ms grace period
+const hotzone = document.querySelector('.edit-hotzone');
+const editToggle = document.getElementById('editToggle');
+let hideTimeout = null;
+
+hotzone.addEventListener('mouseenter', () => {
+    clearTimeout(hideTimeout);
+    editToggle.classList.add('show');
+});
+hotzone.addEventListener('mouseleave', () => {
+    hideTimeout = setTimeout(() => {
+        if (!editor.isActive) editToggle.classList.remove('show');
+    }, 400);
+});
+editToggle.addEventListener('mouseenter', () => {
+    clearTimeout(hideTimeout);
+});
+editToggle.addEventListener('mouseleave', () => {
+    hideTimeout = setTimeout(() => {
+        if (!editor.isActive) editToggle.classList.remove('show');
+    }, 400);
+});
+
+// 3. Hotzone direct click
+hotzone.addEventListener('click', () => {
+    editor.toggleEditMode();
+});
+
+// 4. Keyboard shortcut (E key, skip when editing text)
+document.addEventListener('keydown', (e) => {
+    if ((e.key === 'e' || e.key === 'E') && e.target.getAttribute('contenteditable') !== 'true') {
+        editor.toggleEditMode();
+    }
+});
+</script>
+</body>
+</html>
